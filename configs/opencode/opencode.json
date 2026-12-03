@@ -44,7 +44,7 @@
           "name": "oathbreaker-kimi-k3.1-pro",
           "tool_call": true,
           "limit": {
-            "context": 65536,
+            "context": 524288,
             "output": 24576
           }
         }

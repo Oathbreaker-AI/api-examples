@@ -19,11 +19,11 @@ The JavaScript and Python examples below need no packages, and the curl request 
 |---|---|---|
 | [`oathbreaker-glm-5.3`](https://oathbreaker.ai/models/glm-5-3-abliterated) | 131,072 tokens | 32,768 |
 | [`oathbreaker-glm-5.3-flash`](https://oathbreaker.ai/models/glm-5-3-flash-abliterated) | 131,072 tokens | 32,768 |
-| [`oathbreaker-deepseek-v4.1-flash`](https://oathbreaker.ai/models/deepseek-v4-1-flash-abliterated) | 32,768 tokens | 32,768 |
-| `oathbreaker-deepseek-v4.1-flash-fast` | 32,768 tokens | 32,768 |
-| [`oathbreaker-kimi-k3.1-pro`](https://oathbreaker.ai/models/kimi-k3-1-pro-abliterated) | 32,768 tokens | 24,576 |
+| [`oathbreaker-deepseek-v4.1-flash`](https://oathbreaker.ai/models/deepseek-v4-1-flash-abliterated) | 65,536 tokens | 32,768 |
+| `oathbreaker-deepseek-v4.1-flash-fast` | 65,536 tokens | 32,768 |
+| [`oathbreaker-kimi-k3.1-pro`](https://oathbreaker.ai/models/kimi-k3-1-pro-abliterated) | 524,288 tokens | 24,576 |
 
-Input and requested output share each window, and the output budget includes reasoning. The DeepSeek and Kimi models admit a request by a 131,072-unit budget of UTF-8 input bytes, message framing and requested output tokens, so 32,768 is a conservative token window for a framework to plan with. DeepSeek V4.1 Flash Fast is the same model as DeepSeek V4.1 Flash on a faster route. Prices are on the [pricing page](https://oathbreaker.ai/pricing), and the [model limits](https://oathbreaker.ai/docs#model) list the current values.
+Input and requested output share each window, and the output budget includes reasoning. The DeepSeek and Kimi models admit a request by an estimate of its input tokens plus safety headroom and requested output, within a budget of 131,072 tokens (DeepSeek) or 1,048,576 (Kimi). The estimate can run ahead of a framework's own count, so the table gives half the budget, the `context_length` that `GET https://oathbreaker.ai/v1/models` reports without a key. DeepSeek V4.1 Flash Fast is the same model as DeepSeek V4.1 Flash on a faster route. Prices are on the [pricing page](https://oathbreaker.ai/pricing), and the [model limits](https://oathbreaker.ai/docs#model) list the current values.
 
 ## Before you start
 

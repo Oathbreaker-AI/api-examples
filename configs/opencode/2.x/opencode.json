@@ -84,7 +84,7 @@
             ]
           },
           "limit": {
-            "context": 65536,
+            "context": 524288,
             "output": 24576
           }
         }

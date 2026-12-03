@@ -4,7 +4,7 @@
 # Full guide: https://oathbreaker.ai/agents/codex
 #
 # If oathbreaker-kimi-k3.1-pro is your default model, use
-# model_context_window = 65536 and model_auto_compact_token_limit = 45875.
+# model_context_window = 524288 and model_auto_compact_token_limit = 367001.
 
 model = "oathbreaker-glm-5.3"
 model_provider = "oathbreaker"
