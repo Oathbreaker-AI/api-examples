@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 const root = new URL('../configs/', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
-const MODELS = ['oathbreaker-glm-5.3', 'oathbreaker-glm-5.3-flash', 'oathbreaker-deepseek-v4.1-flash', 'oathbreaker-deepseek-v4.1-flash-fast', 'oathbreaker-kimi-k3.1-pro'];
+const MODELS = ['oathbreaker-glm-5.3', 'oathbreaker-glm-5.3-flash', 'oathbreaker-deepseek-v4.1-flash', 'oathbreaker-deepseek-v4.1-flash-fast', 'oathbreaker-kimi-k3.1-pro', 'oathbreaker-qwen4-35b-a3b'];
 
 test('OpenCode configs list every model with the setup guide limits and read the key from the environment', () => {
   for (const [file, providersKey, optionsKey] of [['opencode/opencode.json', 'provider', 'options'], ['opencode/2.x/opencode.json', 'providers', 'settings']]) {
@@ -13,7 +13,7 @@ test('OpenCode configs list every model with the setup guide limits and read the
     assert.equal(provider[optionsKey].apiKey, '{env:OATHBREAKER_API_KEY}', file);
     assert.deepEqual(Object.keys(provider.models), MODELS, file);
     for (const [id, model] of Object.entries(provider.models)) {
-      assert.deepEqual(model.limit, { context: id.includes('glm') ? 131072 : 65536, output: id.includes('kimi') ? 24576 : 32768 }, `${file} ${id}`);
+      assert.deepEqual(model.limit, { context: id.includes('glm') ? 131072 : id.includes('kimi') ? 524288 : id.includes('qwen4') ? 32768 : 65536, output: id.includes('qwen4') ? 8192 : id.includes('kimi') ? 24576 : 32768 }, `${file} ${id}`);
     }
   }
 });

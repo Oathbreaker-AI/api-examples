@@ -43,6 +43,7 @@ Choose one model:
 | `oathbreaker-deepseek-v4.1-flash` | $0.40 / $1.20 |
 | `oathbreaker-deepseek-v4.1-flash-fast` | $0.50 / $1.50 |
 | `oathbreaker-kimi-k3.1-pro` | $4.50 / $9.00 |
+| `oathbreaker-qwen4-35b-a3b` | $0.16 / $0.48 |
 
 Current prices are on the [pricing page](https://oathbreaker.ai/pricing). You can switch models later in Hermes' provider settings with the same key and base URL; start a fresh conversation when you switch.
 
@@ -52,7 +53,7 @@ Save the setup, then apply the recommended settings in the same terminal, from t
 sh configs/hermes/recommended-settings.sh
 ```
 
-Oathbreaker allows up to 32,768 output tokens per request, including reasoning (24,576 on `oathbreaker-kimi-k3.1-pro`); a larger budget is lowered to that limit rather than refused.
+Oathbreaker allows up to 32,768 output tokens per request, including reasoning (24,576 on `oathbreaker-kimi-k3.1-pro` and `oathbreaker-qwen4-35b-a3b`); a larger budget is lowered to that limit rather than refused.
 
 ## Check it works
 

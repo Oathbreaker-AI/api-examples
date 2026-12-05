@@ -84,8 +84,24 @@
             ]
           },
           "limit": {
-            "context": 65536,
+            "context": 524288,
             "output": 24576
+          }
+        },
+        "oathbreaker-qwen4-35b-a3b": {
+          "name": "oathbreaker-qwen4-35b-a3b",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 32768,
+            "output": 8192
           }
         }
       }
