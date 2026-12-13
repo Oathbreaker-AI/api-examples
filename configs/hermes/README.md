@@ -42,7 +42,7 @@ Choose one model:
 | `oathbreaker-glm-5.3-flash` | $0.40 / $1.20 |
 | `oathbreaker-deepseek-v4.1-flash` | $0.40 / $1.20 |
 | `oathbreaker-deepseek-v4.1-flash-fast` | $0.50 / $1.50 |
-| `oathbreaker-kimi-k3.1-pro` | $4.50 / $9.00 |
+| `oathbreaker-kimi-k3.1-pro` | $4.50 / $7.00 |
 | `oathbreaker-qwen4-35b-a3b` | $0.16 / $0.48 |
 
 Current prices are on the [pricing page](https://oathbreaker.ai/pricing). You can switch models later in Hermes' provider settings with the same key and base URL; start a fresh conversation when you switch.
