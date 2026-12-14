@@ -72,6 +72,22 @@
             "output": 32768
           }
         },
+        "oathbreaker-deepseek-v4.1-flash-1214": {
+          "name": "oathbreaker-deepseek-v4.1-flash-1214",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 65536,
+            "output": 32768
+          }
+        },
         "oathbreaker-kimi-k3.1-pro": {
           "name": "oathbreaker-kimi-k3.1-pro",
           "capabilities": {

@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 const root = new URL('../configs/', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
-const MODELS = ['oathbreaker-glm-5.3', 'oathbreaker-glm-5.3-flash', 'oathbreaker-deepseek-v4.1-flash', 'oathbreaker-deepseek-v4.1-flash-fast', 'oathbreaker-kimi-k3.1-pro', 'oathbreaker-qwen4-35b-a3b'];
+const MODELS = ['oathbreaker-glm-5.3', 'oathbreaker-glm-5.3-flash', 'oathbreaker-deepseek-v4.1-flash', 'oathbreaker-deepseek-v4.1-flash-fast', 'oathbreaker-deepseek-v4.1-flash-1214', 'oathbreaker-kimi-k3.1-pro', 'oathbreaker-qwen4-35b-a3b'];
 
 test('OpenCode configs list every model with the setup guide limits and read the key from the environment', () => {
   for (const [file, providersKey, optionsKey] of [['opencode/opencode.json', 'provider', 'options'], ['opencode/2.x/opencode.json', 'providers', 'settings']]) {
