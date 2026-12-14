@@ -52,7 +52,7 @@
             ]
           },
           "limit": {
-            "context": 65536,
+            "context": 262144,
             "output": 32768
           }
         },
@@ -69,6 +69,22 @@
           },
           "limit": {
             "context": 65536,
+            "output": 32768
+          }
+        },
+        "oathbreaker-deepseek-v4.1-flash-1214": {
+          "name": "oathbreaker-deepseek-v4.1-flash-1214",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144,
             "output": 32768
           }
         },
