@@ -42,7 +42,7 @@ Then run `codex` from your project folder. To pick a model for one run, use `--m
 codex --model oathbreaker-kimi-k3.1-pro
 ```
 
-When `oathbreaker-kimi-k3.1-pro` is your default model, also set `model_context_window = 524288` and `model_auto_compact_token_limit = 367001`, so Codex can use its longer context before compacting. For a DeepSeek model or Qwen4-35B-A3B as the default, use `65536` and `45875`.
+When `oathbreaker-kimi-k3.1-pro` is your default model, also set `model_context_window = 524288` and `model_auto_compact_token_limit = 367001`, so Codex can use its longer context before compacting. For `oathbreaker-deepseek-v4.1-flash-1214` or `oathbreaker-deepseek-v4.1-flash` as the default, use `262144` and `183500`. For `oathbreaker-deepseek-v4.1-flash-fast` or `oathbreaker-qwen4-35b-a3b`, use `65536` and `45875`.
 
 ## Check it works
 
@@ -60,7 +60,7 @@ Expected reply: `OK`. Your console's **Usage** tab then shows the request.
 - No web search: Codex's web search is a hosted tool, so it is left out of requests.
 - No image input: attached images are replaced with a short note, because the models read text only.
 - The Responses endpoint keeps no conversation state between requests: Codex sends the full conversation each turn, and `previous_response_id` is not accepted.
-- `oathbreaker-glm-5.3` has a 131,072-token context. The DeepSeek models and Qwen4-35B-A3B have a 65,536-token window to plan with and Kimi K3.1 Pro 524,288 (the `context_length` at `/v1/models`), so long sessions on those need compacting sooner. If a request is too long, run `/compact` or start a new session with `/new`.
+- `oathbreaker-glm-5.3` has a 131,072-token context. DeepSeek V4.1 Flash and DeepSeek V4.1 Flash 1214 have a 262,144-token planning window (inside a 524,288-token budget), Kimi K3.1 Pro has 524,288, and DeepSeek Fast and Qwen4-35B-A3B have 65,536 (the `context_length` at `/v1/models`). If a request is too long, run `/compact` or start a new session with `/new`.
 
 Error messages and fixes are in the [full guide](https://oathbreaker.ai/agents/codex#limits).
 

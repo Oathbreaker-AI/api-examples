@@ -13,7 +13,8 @@ test('OpenCode configs list every model with the setup guide limits and read the
     assert.equal(provider[optionsKey].apiKey, '{env:OATHBREAKER_API_KEY}', file);
     assert.deepEqual(Object.keys(provider.models), MODELS, file);
     for (const [id, model] of Object.entries(provider.models)) {
-      assert.deepEqual(model.limit, { context: id.includes('glm') ? 131072 : id.includes('kimi') ? 524288 : 65536, output: id.includes('qwen4') || id.includes('kimi') ? 24576 : 32768 }, `${file} ${id}`);
+      const context = id.includes('glm') ? 131072 : id.includes('kimi') ? 524288 : id === 'oathbreaker-deepseek-v4.1-flash' || id === 'oathbreaker-deepseek-v4.1-flash-1214' ? 262144 : 65536;
+      assert.deepEqual(model.limit, { context, output: id.includes('qwen4') || id.includes('kimi') ? 24576 : 32768 }, `${file} ${id}`);
     }
   }
 });

@@ -64,7 +64,7 @@ Expected reply: `OK`. Your console's **Usage** tab then shows the request.
 - Claude Code's tools, such as file edits and shell commands, run on your computer as usual.
 - No web search: Claude Code's web search is a hosted tool, so it is left out of requests.
 - No image input: attached images and documents are replaced with a short note, because the models read text only.
-- `oathbreaker-glm-5.3` has a 131,072-token context. The DeepSeek models and Qwen4-35B-A3B have a 65,536-token window to plan with and Kimi K3.1 Pro 524,288 (the `context_length` at `/v1/models`), so long sessions on those need compacting sooner. If a request is too long, run `/compact` or start fresh with `/clear`.
+- `oathbreaker-glm-5.3` has a 131,072-token context. DeepSeek V4.1 Flash and DeepSeek V4.1 Flash 1214 have a 262,144-token planning window (inside a 524,288-token budget), Kimi K3.1 Pro has 524,288, and DeepSeek Fast and Qwen4-35B-A3B have 65,536 (the `context_length` at `/v1/models`). If a request is too long, run `/compact` or start fresh with `/clear`.
 
 Error messages and fixes are in the [full guide](https://oathbreaker.ai/agents/claude-code#limits).
 

@@ -28,7 +28,7 @@
           "name": "oathbreaker-deepseek-v4.1-flash",
           "tool_call": true,
           "limit": {
-            "context": 65536,
+            "context": 262144,
             "output": 32768
           }
         },
@@ -44,7 +44,7 @@
           "name": "oathbreaker-deepseek-v4.1-flash-1214",
           "tool_call": true,
           "limit": {
-            "context": 65536,
+            "context": 262144,
             "output": 32768
           }
         },

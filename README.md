@@ -19,13 +19,13 @@ The JavaScript and Python examples below need no packages, and the curl request 
 |---|---|---|
 | [`oathbreaker-glm-5.3`](https://oathbreaker.ai/models/glm-5-3-abliterated) | 131,072 tokens | 32,768 |
 | [`oathbreaker-glm-5.3-flash`](https://oathbreaker.ai/models/glm-5-3-flash-abliterated) | 131,072 tokens | 32,768 |
-| [`oathbreaker-deepseek-v4.1-flash`](https://oathbreaker.ai/models/deepseek-v4-1-flash-abliterated) | 65,536 tokens | 32,768 |
+| [`oathbreaker-deepseek-v4.1-flash`](https://oathbreaker.ai/models/deepseek-v4-1-flash-abliterated) | 262,144 tokens | 32,768 |
 | `oathbreaker-deepseek-v4.1-flash-fast` | 65,536 tokens | 32,768 |
-| [`oathbreaker-deepseek-v4.1-flash-1214`](https://oathbreaker.ai/models/deepseek-v4-1-flash-1214-abliterated) | 65,536 tokens | 32,768 |
+| [`oathbreaker-deepseek-v4.1-flash-1214`](https://oathbreaker.ai/models/deepseek-v4-1-flash-1214-abliterated) | 262,144 tokens | 32,768 |
 | [`oathbreaker-kimi-k3.1-pro`](https://oathbreaker.ai/models/kimi-k3-1-pro-abliterated) | 524,288 tokens | 24,576 |
 | [`oathbreaker-qwen4-35b-a3b`](https://oathbreaker.ai/models/qwen4-35b-a3b-abliterated) | 65,536 tokens | 24,576 |
 
-Input and requested output share each window, and the output budget includes reasoning. The DeepSeek, Kimi and Qwen4-35B-A3B models admit a request by an estimate of its input tokens plus safety headroom and requested output, within a budget of 131,072 tokens (DeepSeek and Qwen4) or 1,048,576 (Kimi). The estimate can run ahead of a framework's own count, so the table gives half the budget, the `context_length` that `GET https://oathbreaker.ai/v1/models` reports without a key. DeepSeek V4.1 Flash Fast is the same model as DeepSeek V4.1 Flash on a faster route. Prices are on the [pricing page](https://oathbreaker.ai/pricing), and the [model limits](https://oathbreaker.ai/docs#model) list the current values.
+Input and requested output share each window, and the output budget includes reasoning. The DeepSeek, Kimi and Qwen4-35B-A3B models admit a request by an estimate of its input tokens plus safety headroom and requested output, within a budget of 524,288 tokens (DeepSeek V4.1 Flash and DeepSeek V4.1 Flash 1214), 131,072 tokens (DeepSeek Fast and Qwen4) or 1,048,576 (Kimi). The estimate can run ahead of a framework's own count, so the table gives half the budget, the `context_length` that `GET https://oathbreaker.ai/v1/models` reports without a key. DeepSeek V4.1 Flash Fast serves the 1017 checkpoint on a faster route. Prices are on the [pricing page](https://oathbreaker.ai/pricing), and the [model limits](https://oathbreaker.ai/docs#model) list the current values.
 
 ## Before you start
 
