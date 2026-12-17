@@ -33,6 +33,8 @@ Input and requested output share each window, and the output budget includes rea
 2. Set `OATHBREAKER_API_KEY` in your server or terminal environment. Do not commit the key, put it in a client-side application, or share it in an issue.
 3. Review [current pricing](https://oathbreaker.ai/pricing), [API limits](https://oathbreaker.ai/docs#model), [privacy](https://oathbreaker.ai/privacy), and [terms](https://oathbreaker.ai/terms).
 
+Setup questions go in [Discussions](https://github.com/Oathbreaker-AI/api-examples/discussions/categories/q-a), where earlier answers cover context windows, the base URL, Hermes, Crush and goose. Never paste your key or a full private config there. Account and billing questions go to support@oathbreaker.ai.
+
 Each example makes **one billable request** when run with your real key. All of them use low reasoning effort and a 2,048-token output budget; reasoning shares that budget. There are no automatic retries, with one exception that the [CrewAI guide](crewai/) describes. A timeout or incomplete answer is a reason to inspect usage before trying again, not proof that nothing was processed.
 
 ## JavaScript
