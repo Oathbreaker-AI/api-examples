@@ -1,6 +1,44 @@
 # Use Oathbreaker AI with LangChain
 
-[Oathbreaker AI](https://oathbreaker.ai) is a prepaid model API that uses the OpenAI Chat Completions format. LangChain connects to it through `ChatOpenAI` from the `langchain-openai` package: set `base_url` to the Oathbreaker endpoint, pass an Oathbreaker API key, and name an Oathbreaker model. No Oathbreaker-specific package is needed.
+[Oathbreaker AI](https://oathbreaker.ai) is a prepaid model API that uses the OpenAI Chat Completions format. LangChain connects to it in two ways:
+
+- **The `langchain-oathbreaker` package**, for Python and JavaScript. Its `ChatOathbreaker` model leaves out the fields LangChain adds in ordinary use that the API refuses, such as a message's `name` and `stop`. It also keeps the model's reasoning, sends a failed request once and reads only `OATHBREAKER_API_KEY`. Agents need it: their messages carry those fields.
+- **`ChatOpenAI` with a base URL**, from `langchain-openai`. It works for plain calls with the settings below, and the example in this folder uses it.
+
+## The langchain-oathbreaker package
+
+Python:
+
+```sh
+pip install -U langchain-oathbreaker
+```
+
+```python
+from langchain_oathbreaker import ChatOathbreaker
+
+model = ChatOathbreaker(model="oathbreaker-glm-5.3", max_tokens=2048)
+print(model.invoke("Reply with exactly: Oathbreaker connected.").content)
+```
+
+JavaScript, on Node.js 22 or newer:
+
+```sh
+npm install langchain-oathbreaker @langchain/core
+```
+
+```ts
+import { ChatOathbreaker } from "langchain-oathbreaker";
+
+const model = new ChatOathbreaker({ model: "oathbreaker-glm-5.3", maxTokens: 2048 });
+const message = await model.invoke("Reply with exactly: Oathbreaker connected.");
+console.log(message.content);
+```
+
+Both read the key from `OATHBREAKER_API_KEY`. Each package's README covers tools, agents, streaming, reasoning and the models: [Python](https://github.com/Oathbreaker-AI/langchain-oathbreaker), [JavaScript](https://github.com/Oathbreaker-AI/langchain-oathbreaker-js).
+
+## ChatOpenAI with a base URL
+
+Set `base_url` to the Oathbreaker endpoint, pass an Oathbreaker API key, and name an Oathbreaker model. The rest of this guide covers this route.
 
 ```python
 import os
@@ -42,7 +80,7 @@ One `POST https://oathbreaker.ai/v1/chat/completions` with `model`, `messages`, 
 
 ## Things to know
 
-- **Pass the key and base URL explicitly.** `ChatOpenAI` falls back to `OPENAI_API_KEY` and `OPENAI_BASE_URL` when you leave them out. Passing both keeps a key for one service from being sent to the other.
+- **Pass the key and base URL explicitly.** `ChatOpenAI` falls back to `OPENAI_API_KEY` and `OPENAI_BASE_URL` when you leave them out. Passing both keeps a key for one service from being sent to the other. It also sends `OPENAI_ORG_ID` or `OPENAI_ORGANIZATION`, `OPENAI_PROJECT_ID` and the headers in `OPENAI_CUSTOM_HEADERS` from the environment, whatever you pass; the package does not.
 - **Turn off automatic retries.** By default `ChatOpenAI` repeats a failed request twice, so one failing call reaches the API three times. `max_retries=0` sends it once. A timeout does not prove that nothing was processed: [check usage before you repeat a request](https://oathbreaker.ai/docs#errors).
 - **Allow long generations.** A generation can run for up to ten minutes; the example waits 650 seconds.
 - **The output budget includes reasoning.** `max_tokens` covers the model's reasoning and its answer together, so set it yourself instead of relying on a default. If reasoning uses it up, `response_metadata["finish_reason"]` is `length` and the content can be empty; the example treats that as a failure.
