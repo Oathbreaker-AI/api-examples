@@ -85,6 +85,7 @@ Oathbreaker needs no SDK of its own. Anything that can call an OpenAI-style Chat
 | LangChain | `ChatOpenAI(base_url="https://oathbreaker.ai/v1", api_key=..., model=...)` | [langchain/](langchain/) |
 | LlamaIndex | `OpenAILike(api_base="https://oathbreaker.ai/v1", api_key=..., model=..., is_chat_model=True)` | [llamaindex/](llamaindex/) |
 | CrewAI | `LLM(model="openai/oathbreaker-glm-5.3", base_url="https://oathbreaker.ai/v1", api_key=...)` | [crewai/](crewai/) |
+| LiteLLM (SDK or gateway) | `completion(model="openai/oathbreaker-glm-5.3", api_base="https://oathbreaker.ai/v1", api_key=...)` | [litellm/](litellm/) |
 
 Each guide gives the settings, a runnable example, the request that example sends, and what to watch for with that framework. The examples send only the request fields the [API reference](https://oathbreaker.ai/docs#requests) lists, because the API rejects any other field, and they switch off the automatic retries these libraries apply by default.
 
