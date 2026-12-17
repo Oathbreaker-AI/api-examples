@@ -37,6 +37,36 @@ test('Claude Code scripts use the Messages base URL without /v1 and copy the key
   }
 });
 
+const contextFor = id => id.includes('glm') ? 131072 : id.includes('kimi') ? 524288 : id === 'oathbreaker-deepseek-v4.1-flash' || id === 'oathbreaker-deepseek-v4.1-flash-1214' ? 262144 : 65536;
+
+test('Crush config lists every model with the setup guide limits and reads the key from the environment', () => {
+  const config = JSON.parse(read('crush/crush.json'));
+  const provider = config.providers.oathbreaker;
+  assert.equal(provider.type, 'completions');
+  assert.equal(provider.base_url, 'https://oathbreaker.ai/v1');
+  assert.equal(provider.api_key, '$OATHBREAKER_API_KEY');
+  assert.deepEqual(provider.models.map(model => model.id), MODELS);
+  for (const model of provider.models) {
+    assert.equal(model.context_window, contextFor(model.id), model.id);
+    assert.equal(model.default_max_tokens, model.id.includes('qwen4') || model.id.includes('kimi') ? 24576 : 32768, model.id);
+    assert.deepEqual(model.capabilities, { vision: false, audio: false }, model.id);
+    assert.ok(model.pricing.input > 0 && model.pricing.output > 0, model.id);
+  }
+  assert.deepEqual(config.models.large, { model: 'oathbreaker-kimi-k3.1-pro', provider: 'oathbreaker' });
+  assert.deepEqual(config.models.small, { model: 'oathbreaker-glm-5.3-flash', provider: 'oathbreaker' });
+});
+
+test('goose custom provider lists every model with the setup guide limits and reads the key from the environment', () => {
+  const config = JSON.parse(read('goose/custom_oathbreaker.json'));
+  assert.equal(config.name, 'custom_oathbreaker');
+  assert.equal(config.engine, 'openai');
+  assert.equal(config.base_url, 'https://oathbreaker.ai/v1/chat/completions');
+  assert.equal(config.api_key_env, 'OATHBREAKER_API_KEY');
+  assert.equal(config.catalog_provider_id, 'oathbreaker');
+  assert.deepEqual(config.models.map(model => model.name), MODELS);
+  for (const model of config.models) assert.equal(model.context_limit, contextFor(model.name), model.name);
+});
+
 test('No file in configs/ contains an API key', () => {
   for (const file of readdirSync(root, { recursive: true })) {
     if (!/\.(md|json|toml|sh|ps1)$/.test(file)) continue;
