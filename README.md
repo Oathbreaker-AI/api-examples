@@ -96,6 +96,8 @@ Ready-made configs are in [configs/](configs/). Each folder has the file to copy
 | Codex | [configs/codex/](configs/codex/) | `/v1/responses` | [oathbreaker.ai/agents/codex](https://oathbreaker.ai/agents/codex) |
 | OpenCode | [configs/opencode/](configs/opencode/) | `/v1/chat/completions` | [oathbreaker.ai/agents/opencode](https://oathbreaker.ai/agents/opencode) |
 | Hermes | [configs/hermes/](configs/hermes/) | `/v1/chat/completions` | [oathbreaker.ai/agents](https://oathbreaker.ai/agents#hermes) |
+| Crush | [configs/crush/](configs/crush/) | `/v1/chat/completions` | [configs/crush/README.md](configs/crush/README.md) |
+| goose | [configs/goose/](configs/goose/) | `/v1/chat/completions` | [configs/goose/README.md](configs/goose/README.md) |
 
 OpenWork and Pi are covered on the [agent setup page](https://oathbreaker.ai/agents#other-agents), and [HERMES.md](HERMES.md) is a short Hermes walkthrough. No Oathbreaker-specific app or GPU account is required.
 
