@@ -78,6 +78,7 @@ Clients then call the gateway with the plain model name, such as `oathbreaker-gl
 
 ## Things to know
 
+- **OpenAI settings in the environment reach Oathbreaker.** The `openai/` route reads OpenAI's own environment variables. With no `api_key` passed, it sends `OPENAI_API_KEY` to Oathbreaker; the example and the generated config always pass the Oathbreaker key. Whatever you pass, it sends `OPENAI_ORG_ID` or `OPENAI_ORGANIZATION` and `OPENAI_PROJECT_ID` as headers, and the headers in `OPENAI_CUSTOM_HEADERS`. The gateway does the same with its own environment. Unset them where LiteLLM calls Oathbreaker. Measured with LiteLLM 1.114.0 against a local server.
 - **`api_base` is required.** Without it the `openai/` prefix sends the request, and the key you passed, to OpenAI's own endpoint.
 - **Turn off automatic retries.** With the defaults, one failing call reached a local stand-in server three times, from the SDK and from the gateway alike. `num_retries=0` sends it once. A timeout does not prove that nothing was processed: [check usage before you repeat a request](https://oathbreaker.ai/docs#errors).
 - **Allow long generations.** A generation can run for up to ten minutes; the example and the generated config wait 650 seconds.

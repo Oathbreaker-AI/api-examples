@@ -1,6 +1,28 @@
 # Use Oathbreaker AI with LlamaIndex
 
-[Oathbreaker AI](https://oathbreaker.ai) is a prepaid model API that uses the OpenAI Chat Completions format. LlamaIndex connects to it through `OpenAILike` from the `llama-index-llms-openai-like` package: set `api_base` to the Oathbreaker endpoint, pass an Oathbreaker API key, name an Oathbreaker model, and set `is_chat_model=True`. No Oathbreaker-specific package is needed.
+[Oathbreaker AI](https://oathbreaker.ai) is a prepaid model API that uses the OpenAI Chat Completions format. LlamaIndex connects to it in two ways:
+
+- **The `llama-index-llms-oathbreaker` package.** Its `Oathbreaker` LLM knows each model's context window and leaves out empty fields, such as the `"tools": null` an agent without tools sends, which the API refuses. It also sends `reasoning_effort` for every model, sends a failed request once, waits up to 650 seconds and reads only `OATHBREAKER_API_KEY`.
+- **`OpenAILike` with a base URL**, from `llama-index-llms-openai-like`. It works once the settings below are right, and the example in this folder uses it.
+
+## The llama-index-llms-oathbreaker package
+
+```sh
+pip install -U llama-index-llms-oathbreaker
+```
+
+```python
+from llama_index.llms.oathbreaker import Oathbreaker
+
+llm = Oathbreaker(model="oathbreaker-glm-5.3", max_tokens=2048)
+print(llm.complete("Reply with exactly: Oathbreaker connected."))
+```
+
+It reads the key from `OATHBREAKER_API_KEY`. [Its README](https://github.com/Oathbreaker-AI/llama-index-llms-oathbreaker) covers chat, streaming, tools, agents, reasoning and the models.
+
+## OpenAILike with a base URL
+
+Set `api_base` to the Oathbreaker endpoint, pass an Oathbreaker API key, name an Oathbreaker model, and set `is_chat_model=True`. The rest of this guide covers this route.
 
 ```python
 import os
@@ -52,6 +74,7 @@ One `POST https://oathbreaker.ai/v1/chat/completions` with `model`, `messages`, 
 
 - **`is_chat_model=True` is required.** Without it `OpenAILike` calls the legacy Completions endpoint, which Oathbreaker does not offer, and the request fails with `unsupported_endpoint`.
 - **`api_base` is required.** Without it `OpenAILike` sends the request, and the key you passed, to OpenAI's own endpoint.
+- **OpenAI settings in the environment go along.** `OpenAILike` sends `OPENAI_ORG_ID`, `OPENAI_PROJECT_ID` and the headers in `OPENAI_CUSTOM_HEADERS` from the environment, and falls back to `OPENAI_API_KEY` when no `api_key` is passed. The package reads none of them.
 - **Set the context window.** `OpenAILike` assumes 3,900 tokens unless told otherwise, and LlamaIndex sizes the prompts it builds to fit that. The GLM models have a 131,072-token window that input and requested output share. Use 262,144 for DeepSeek V4.1 Flash and DeepSeek V4.1 Flash 1214, 65,536 for DeepSeek Fast and Qwen4-35B-A3B, and 524,288 for Kimi K3.1 Pro, half of their admission budgets ([models](../README.md#models)). The [model limits](https://oathbreaker.ai/docs#model) list the current values.
 - **Turn off automatic retries.** With the defaults, one failing call reached a local stand-in server 12 times. `max_retries=0` sends it once. A timeout does not prove that nothing was processed: [check usage before you repeat a request](https://oathbreaker.ai/docs#errors).
 - **Allow long generations.** `OpenAILike` gives up after 60 seconds by default. A generation can run for up to ten minutes; the example waits 650 seconds.
