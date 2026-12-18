@@ -32,7 +32,7 @@ Create the key under **API keys** in [your console](https://oathbreaker.ai/dashb
 ## What the configs set
 
 - `oathbreaker-glm-5.3` is the default model, for everyday coding and agent tasks. GLM-5.3 Flash, DeepSeek Fast and Qwen4-35B-A3B (the lowest price) suit background and cheap tasks; DeepSeek V4.1 Flash 1214 targets coding agents at low token prices; Kimi K3.1 Pro is for the hardest problems and costs the most per token. All seven models share the same key and credit balance.
-- Context values follow the live setup guides and `GET /v1/models`: 131,072 tokens for the GLM models, 262,144 for DeepSeek V4.1 Flash and DeepSeek V4.1 Flash 1214, 65,536 for DeepSeek Fast and Qwen4-35B-A3B, and 524,288 for Kimi K3.1 Pro where a guide sets one (OpenCode, Crush, goose, and Codex when you change the default model). The Crush config makes Kimi K3.1 Pro its large model and GLM-5.3 Flash its small one. The [models table](../README.md#models) lists the same values.
+- Context values follow the live setup guides and `GET /v1/models`: 1,048,576 tokens for the GLM models and 524,288 for DeepSeek V4.1 Flash, DeepSeek Fast, DeepSeek V4.1 Flash 1214, Kimi K3.1 Pro and Qwen4-35B-A3B where a guide sets one (OpenCode, Crush, goose, and Codex when you change the default model). The Crush config makes Kimi K3.1 Pro its large model and GLM-5.3 Flash its small one. The [models table](../README.md#models) lists the same values.
 - The models read text only, and the agents' hosted web search is not available. Tools such as file edits and shell commands run on your computer as usual.
 
 Every check command sends one short, billable request; the agent includes its instructions and tool definitions with it. Your console's **Usage** tab shows each request.

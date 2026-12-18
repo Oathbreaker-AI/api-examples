@@ -21,7 +21,7 @@ def complete(api_key, base_url=BASE_URL):
         reasoning_effort="low",
         timeout=650,
         max_retries=0,  # left at its default, the client repeats a failed request on its own
-        context_window_size=131072,
+        context_window_size=1048576,
     )
     agent = Agent(
         role="Connection checker",

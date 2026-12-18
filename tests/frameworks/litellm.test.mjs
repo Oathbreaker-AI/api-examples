@@ -9,7 +9,7 @@ checkExample('LiteLLM', python('litellm'), { usage: { prompt_tokens: 12, complet
 // make_config.py needs no packages, so it runs with the same interpreter as the example.
 test('make_config.py writes one gateway entry per listed model, with its limits and prices and no key', async () => {
   const models = [
-    { id: 'oathbreaker-glm-5.3', context_length: 131072, max_output_tokens: 32768, pricing: { prompt: '0.000003', completion: '0.000004', input_cache_read: '0.0000003' } },
+    { id: 'oathbreaker-glm-5.3', context_length: 1048576, max_output_tokens: 32768, pricing: { prompt: '0.000003', completion: '0.000004', input_cache_read: '0.0000003' } },
     { id: 'oathbreaker-kimi-k3.1-pro', context_length: 524288, max_output_tokens: 24576, pricing: { prompt: '0.0000045', completion: '0.000007', input_cache_read: '0.00000045' } },
   ];
   const requests = [];

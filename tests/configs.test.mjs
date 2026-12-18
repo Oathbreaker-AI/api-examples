@@ -13,7 +13,7 @@ test('OpenCode configs list every model with the setup guide limits and read the
     assert.equal(provider[optionsKey].apiKey, '{env:OATHBREAKER_API_KEY}', file);
     assert.deepEqual(Object.keys(provider.models), MODELS, file);
     for (const [id, model] of Object.entries(provider.models)) {
-      const context = id.includes('glm') ? 131072 : id.includes('kimi') ? 524288 : id === 'oathbreaker-deepseek-v4.1-flash' || id === 'oathbreaker-deepseek-v4.1-flash-1214' ? 262144 : 65536;
+      const context = id.includes('glm') ? 1048576 : 524288;
       assert.deepEqual(model.limit, { context, output: id.includes('qwen4') || id.includes('kimi') ? 24576 : 32768 }, `${file} ${id}`);
     }
   }
@@ -22,10 +22,10 @@ test('OpenCode configs list every model with the setup guide limits and read the
 test('Codex config uses the Responses API, top-level keys first, and the environment key', () => {
   const toml = read('codex/config.toml');
   const lines = toml.split('\n');
-  for (const line of ['model = "oathbreaker-glm-5.3"', 'model_provider = "oathbreaker"', 'model_context_window = 131072', 'model_auto_compact_token_limit = 91750', '[model_providers.oathbreaker]', 'base_url = "https://oathbreaker.ai/v1"', 'env_key = "OATHBREAKER_API_KEY"', 'wire_api = "responses"']) {
+  for (const line of ['model = "oathbreaker-glm-5.3"', 'model_provider = "oathbreaker"', 'model_context_window = 1048576', 'model_auto_compact_token_limit = 734003', '[model_providers.oathbreaker]', 'base_url = "https://oathbreaker.ai/v1"', 'env_key = "OATHBREAKER_API_KEY"', 'wire_api = "responses"']) {
     assert.ok(lines.includes(line), line);
   }
-  assert.ok(lines.indexOf('model_auto_compact_token_limit = 91750') < lines.indexOf('[model_providers.oathbreaker]'));
+  assert.ok(lines.indexOf('model_auto_compact_token_limit = 734003') < lines.indexOf('[model_providers.oathbreaker]'));
 });
 
 test('Claude Code scripts use the Messages base URL without /v1 and copy the key from the environment', () => {
@@ -37,7 +37,7 @@ test('Claude Code scripts use the Messages base URL without /v1 and copy the key
   }
 });
 
-const contextFor = id => id.includes('glm') ? 131072 : id.includes('kimi') ? 524288 : id === 'oathbreaker-deepseek-v4.1-flash' || id === 'oathbreaker-deepseek-v4.1-flash-1214' ? 262144 : 65536;
+const contextFor = id => id.includes('glm') ? 1048576 : 524288;
 
 test('Crush config lists every model with the setup guide limits and reads the key from the environment', () => {
   const config = JSON.parse(read('crush/crush.json'));
