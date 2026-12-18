@@ -67,7 +67,7 @@ model_list:
       additional_drop_params: ["store", "prompt_cache_key", "service_tier"]
     model_info:
       mode: chat
-      max_input_tokens: 131072
+      max_input_tokens: 1048576
       max_output_tokens: 32768
 litellm_settings:
   num_retries: 0

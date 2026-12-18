@@ -31,7 +31,7 @@ Choose **Custom endpoint** (the wording may vary slightly by Hermes version) and
 | API key | Your Oathbreaker key, in Hermes' masked key prompt |
 | API compatibility mode | Chat Completions (`chat_completions`) |
 | Model | `oathbreaker-glm-5.3` (or one of the models below) |
-| Context length | `131072` for GLM, `262144` for DeepSeek V4.1 Flash and 1214, `524288` for Kimi, `65536` for DeepSeek Fast and Qwen4 |
+| Context length | `1048576` for GLM, `524288` for the DeepSeek, Kimi and Qwen4 models |
 | Display name | `Oathbreaker` |
 
 Choose one model:

@@ -44,5 +44,5 @@ Expected reply: `OK`. Your console's **Usage** tab then shows the request. `unau
 
 - Crush runs its tools, such as file edits and shell commands, on your computer as usual.
 - No image input: the API reads text only, so leave screenshots out of the conversation.
-- Context windows are the `context_length` values at `GET https://oathbreaker.ai/v1/models`: 131,072 tokens for the GLM models, 262,144 for DeepSeek V4.1 Flash and DeepSeek V4.1 Flash 1214, 65,536 for DeepSeek Fast and Qwen4-35B-A3B, and 524,288 for Kimi K3.1 Pro. Crush summarizes the conversation as it nears the window.
+- Context windows are the `context_length` values at `GET https://oathbreaker.ai/v1/models`: 1,048,576 tokens for the GLM models and 524,288 for DeepSeek V4.1 Flash, DeepSeek Fast, DeepSeek V4.1 Flash 1214, Kimi K3.1 Pro and Qwen4-35B-A3B. Crush summarizes the conversation as it nears the window.
 - Prices in the file are list prices per million tokens; the [pricing page](https://oathbreaker.ai/pricing) is current, and members pay less than list.
