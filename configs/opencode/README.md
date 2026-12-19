@@ -2,7 +2,7 @@
 
 Add Oathbreaker to OpenCode as an OpenAI-compatible provider. OpenCode sends requests to `https://oathbreaker.ai/v1/chat/completions`, with streaming and tool calls. Usage is charged to your prepaid Oathbreaker credit.
 
-**Full guide:** [oathbreaker.ai/agents/opencode](https://oathbreaker.ai/agents/opencode)
+**Full guide:** [oathbreaker.ai/agents/opencode](https://oathbreaker.ai/agents/opencode) · **Measured write-up:** [Uncensored OpenCode on Hugging Face](https://huggingface.co/blog/Oathbreaker-AI/uncensored-opencode) (models, test results, real session costs, permission rules)
 
 | File | Use it for |
 |---|---|
