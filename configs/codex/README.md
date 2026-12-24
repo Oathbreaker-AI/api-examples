@@ -58,9 +58,9 @@ Expected reply: `OK`. Your console's **Usage** tab then shows the request.
 
 - Codex runs its tools, such as shell commands and file patches, on your computer as usual.
 - No web search: Codex's web search is a hosted tool, so it is left out of requests.
-- No image input: attached images are replaced with a short note, because the models read text only.
+- Every model except `oathbreaker-glm-5.3` reads images. To work with screenshots, start Codex with `--model oathbreaker-glm-5.4`. On `oathbreaker-glm-5.3`, attached images are replaced with a short note.
 - The Responses endpoint keeps no conversation state between requests: Codex sends the full conversation each turn, and `previous_response_id` is not accepted.
-- `oathbreaker-glm-5.3` has a 1,048,576-token context. The DeepSeek, Kimi and Qwen4 models have a 524,288-token planning window inside a 1,048,576-token budget (the `context_length` at `/v1/models`). If a request is too long, run `/compact` or start a new session with `/new`.
+- `oathbreaker-glm-5.4` and `oathbreaker-glm-5.3` have a 1,048,576-token context. The DeepSeek, Kimi and Qwen4 models have a 524,288-token planning window inside a 1,048,576-token budget (the `context_length` at `/v1/models`). If a request is too long, run `/compact` or start a new session with `/new`.
 
 Error messages and fixes are in the [full guide](https://oathbreaker.ai/agents/codex#limits).
 

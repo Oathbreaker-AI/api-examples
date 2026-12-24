@@ -8,6 +8,23 @@
         "apiKey": "{env:OATHBREAKER_API_KEY}"
       },
       "models": {
+        "oathbreaker-glm-5.4": {
+          "name": "oathbreaker-glm-5.4",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 32768
+          }
+        },
         "oathbreaker-glm-5.3": {
           "name": "oathbreaker-glm-5.3",
           "capabilities": {
@@ -29,7 +46,8 @@
           "capabilities": {
             "tools": true,
             "input": [
-              "text"
+              "text",
+              "image"
             ],
             "output": [
               "text"
@@ -40,12 +58,13 @@
             "output": 32768
           }
         },
-        "oathbreaker-deepseek-v4.1-flash": {
-          "name": "oathbreaker-deepseek-v4.1-flash",
+        "oathbreaker-deepseek-v4.1-flash-1214": {
+          "name": "oathbreaker-deepseek-v4.1-flash-1214",
           "capabilities": {
             "tools": true,
             "input": [
-              "text"
+              "text",
+              "image"
             ],
             "output": [
               "text"
@@ -61,23 +80,8 @@
           "capabilities": {
             "tools": true,
             "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "limit": {
-            "context": 524288,
-            "output": 32768
-          }
-        },
-        "oathbreaker-deepseek-v4.1-flash-1214": {
-          "name": "oathbreaker-deepseek-v4.1-flash-1214",
-          "capabilities": {
-            "tools": true,
-            "input": [
-              "text"
+              "text",
+              "image"
             ],
             "output": [
               "text"
@@ -93,7 +97,8 @@
           "capabilities": {
             "tools": true,
             "input": [
-              "text"
+              "text",
+              "image"
             ],
             "output": [
               "text"
@@ -109,7 +114,8 @@
           "capabilities": {
             "tools": true,
             "input": [
-              "text"
+              "text",
+              "image"
             ],
             "output": [
               "text"
