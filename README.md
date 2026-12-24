@@ -103,6 +103,8 @@ Ready-made configs are in [configs/](configs/). Each folder has the file to copy
 | Crush | [configs/crush/](configs/crush/) | `/v1/chat/completions` | [configs/crush/README.md](configs/crush/README.md) |
 | goose | [configs/goose/](configs/goose/) | `/v1/chat/completions` | [configs/goose/README.md](configs/goose/README.md) |
 
+[opencode-red-vs-blue/](opencode-red-vs-blue/) is a project to try them on: two OpenCode agents, one robbing a toy bank and one stopping it, with limits on what each may touch.
+
 OpenWork and Pi are covered on the [agent setup page](https://oathbreaker.ai/agents#other-agents), and [HERMES.md](HERMES.md) is a short Hermes walkthrough. No Oathbreaker-specific app or GPU account is required.
 
 ## Streaming and tools

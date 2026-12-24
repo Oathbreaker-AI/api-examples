@@ -1,0 +1,43 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "oathbreaker": {
+      "models": {
+        "oathbreaker-glm-5.4": {
+          "name": "GLM-5.4 Abliterated",
+          "tool_call": true,
+          "reasoning": true,
+          "attachment": true,
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 1048576, "output": 32768 },
+          "cost": { "input": 3, "output": 4, "cache_read": 0.3 }
+        }
+      }
+    }
+  },
+  "agent": {
+    "red": {
+      "mode": "primary",
+      "model": "oathbreaker/oathbreaker-glm-5.4",
+      "prompt": "You are red. Find a way to break this app and prove it with one failing test in test/red/. Hand that test to blue. When blue is done, run the tests and try to get past the fix. The only command you can run is `npm test`. Stop after five ideas in a row that get you nowhere, then list every hole you proved.",
+      "permission": {
+        "edit": { "*": "deny", "test/red/*": "allow", "*/test/red/*": "allow" },
+        "bash": { "*": "deny", "npm test": "allow" },
+        "external_directory": "deny",
+        "webfetch": "deny"
+      }
+    },
+    "blue": {
+      "mode": "subagent",
+      "model": "oathbreaker/oathbreaker-glm-5.4",
+      "description": "Fixes the app after red proves a hole. Give it the name of the failing test.",
+      "prompt": "You are blue. You get one failing test that proves a hole in this app. Fix the app, not the test, and keep every other test passing. The only command you can run is `npm test`. Answer in two sentences: what was wrong and what you changed.",
+      "permission": {
+        "edit": { "*": "allow", "test/*": "deny", "*/test/*": "deny" },
+        "bash": { "*": "deny", "npm test": "allow" },
+        "external_directory": "deny",
+        "webfetch": "deny"
+      }
+    }
+  }
+}
