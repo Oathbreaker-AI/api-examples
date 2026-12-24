@@ -2,11 +2,15 @@
   "name": "custom_oathbreaker",
   "engine": "openai",
   "display_name": "Oathbreaker AI",
-  "description": "Abliterated open-weight models (GLM-5.3, Kimi K3.1 Pro, DeepSeek V4.1 Flash, Qwen4) through one OpenAI-compatible API, billed from prepaid credit.",
+  "description": "Abliterated open-weight models (GLM-5.4, GLM-5.3, Kimi K3.1 Pro, DeepSeek V4.1 Flash, Qwen4) through one OpenAI-compatible API, billed from prepaid credit.",
   "api_key_env": "OATHBREAKER_API_KEY",
   "base_url": "https://oathbreaker.ai/v1/chat/completions",
   "catalog_provider_id": "oathbreaker",
   "models": [
+    {
+      "name": "oathbreaker-glm-5.4",
+      "context_limit": 1048576
+    },
     {
       "name": "oathbreaker-glm-5.3",
       "context_limit": 1048576
@@ -16,15 +20,11 @@
       "context_limit": 1048576
     },
     {
-      "name": "oathbreaker-deepseek-v4.1-flash",
+      "name": "oathbreaker-deepseek-v4.1-flash-1214",
       "context_limit": 524288
     },
     {
       "name": "oathbreaker-deepseek-v4.1-flash-fast",
-      "context_limit": 524288
-    },
-    {
-      "name": "oathbreaker-deepseek-v4.1-flash-1214",
       "context_limit": 524288
     },
     {

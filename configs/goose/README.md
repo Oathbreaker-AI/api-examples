@@ -53,6 +53,6 @@ Expected reply: `OK`. Your console's **Usage** tab then shows the request. To ma
 ## Limits
 
 - goose runs its extensions, such as file edits and shell commands, on your computer as usual.
-- No image input: the API reads text only, so leave screenshots out of the conversation.
-- Context windows are the `context_length` values at `GET https://oathbreaker.ai/v1/models`: 1,048,576 tokens for the GLM models and 524,288 for DeepSeek V4.1 Flash, DeepSeek Fast, DeepSeek V4.1 Flash 1214, Kimi K3.1 Pro and Qwen4-35B-A3B.
+- Every model except `oathbreaker-glm-5.3` reads images. `oathbreaker-glm-5.3` reads text only and rejects an image with HTTP 400.
+- Context windows are the `context_length` values at `GET https://oathbreaker.ai/v1/models`: 1,048,576 tokens for the GLM models and 524,288 for DeepSeek V4.1 Flash 1214, DeepSeek Fast, Kimi K3.1 Pro and Qwen4-35B-A3B.
 - Prices are on the [pricing page](https://oathbreaker.ai/pricing).

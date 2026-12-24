@@ -38,11 +38,11 @@ Choose one model:
 
 | Model | Input / output, USD per million tokens |
 |---|---|
+| `oathbreaker-glm-5.4` | $3.00 / $4.00 |
 | `oathbreaker-glm-5.3` | $3.00 / $4.00 |
 | `oathbreaker-glm-5.3-flash` | $0.40 / $1.20 |
-| `oathbreaker-deepseek-v4.1-flash` | $0.40 / $1.20 |
-| `oathbreaker-deepseek-v4.1-flash-fast` | $0.50 / $1.50 |
 | `oathbreaker-deepseek-v4.1-flash-1214` | $0.40 / $1.20 |
+| `oathbreaker-deepseek-v4.1-flash-fast` | $0.50 / $1.50 |
 | `oathbreaker-kimi-k3.1-pro` | $4.50 / $7.00 |
 | `oathbreaker-qwen4-35b-a3b` | $0.16 / $0.48 |
 

@@ -4,7 +4,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 const root = new URL('../configs/', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
-const MODELS = ['oathbreaker-glm-5.3', 'oathbreaker-glm-5.3-flash', 'oathbreaker-deepseek-v4.1-flash', 'oathbreaker-deepseek-v4.1-flash-fast', 'oathbreaker-deepseek-v4.1-flash-1214', 'oathbreaker-kimi-k3.1-pro', 'oathbreaker-qwen4-35b-a3b'];
+const MODELS = ['oathbreaker-glm-5.4', 'oathbreaker-glm-5.3', 'oathbreaker-glm-5.3-flash', 'oathbreaker-deepseek-v4.1-flash-1214', 'oathbreaker-deepseek-v4.1-flash-fast', 'oathbreaker-kimi-k3.1-pro', 'oathbreaker-qwen4-35b-a3b'];
+const readsImages = id => id !== 'oathbreaker-glm-5.3';
 
 test('OpenCode configs list every model with the setup guide limits and read the key from the environment', () => {
   for (const [file, providersKey, optionsKey] of [['opencode/opencode.json', 'provider', 'options'], ['opencode/2.x/opencode.json', 'providers', 'settings']]) {
@@ -15,6 +16,9 @@ test('OpenCode configs list every model with the setup guide limits and read the
     for (const [id, model] of Object.entries(provider.models)) {
       const context = id.includes('glm') ? 1048576 : 524288;
       assert.deepEqual(model.limit, { context, output: id.includes('qwen4') || id.includes('kimi') ? 24576 : 32768 }, `${file} ${id}`);
+      const input = model.modalities?.input ?? model.capabilities?.input ?? ['text'];
+      assert.deepEqual(input, readsImages(id) ? ['text', 'image'] : ['text'], `${file} ${id}`);
+      if (file === 'opencode/opencode.json') assert.equal(model.attachment ?? false, readsImages(id), `${file} ${id}`);
     }
   }
 });
@@ -49,7 +53,8 @@ test('Crush config lists every model with the setup guide limits and reads the k
   for (const model of provider.models) {
     assert.equal(model.context_window, contextFor(model.id), model.id);
     assert.equal(model.default_max_tokens, model.id.includes('qwen4') || model.id.includes('kimi') ? 24576 : 32768, model.id);
-    assert.deepEqual(model.capabilities, { vision: false, audio: false }, model.id);
+    assert.deepEqual(model.capabilities, { vision: readsImages(model.id), audio: false }, model.id);
+    assert.deepEqual(model.reasoning.effort_levels.map(level => level.value), ['low', 'high', 'max'], model.id);
     assert.ok(model.pricing.input > 0 && model.pricing.output > 0, model.id);
   }
   assert.deepEqual(config.models.large, { model: 'oathbreaker-kimi-k3.1-pro', provider: 'oathbreaker' });

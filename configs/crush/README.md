@@ -6,7 +6,7 @@ Add Oathbreaker to [Crush](https://github.com/charmbracelet/crush) as an OpenAI-
 |---|---|
 | [`crush.json`](crush.json) | Copy into your project folder as `crush.json`, or into `~/.config/crush/crush.json` for every project |
 
-The file lists all seven Oathbreaker models with their context windows, output budgets and list prices, so Crush can show what a session costs. It sets Kimi K3.1 Pro as the large model and GLM-5.3 Flash as the small one, and reads your key from `OATHBREAKER_API_KEY`.
+The file lists all seven Oathbreaker models with their context windows, output budgets, effort levels and list prices, so Crush can show what a session costs. It sets Kimi K3.1 Pro as the large model and GLM-5.3 Flash as the small one, and reads your key from `OATHBREAKER_API_KEY`.
 
 ## Before you start
 
@@ -28,7 +28,7 @@ $env:OATHBREAKER_API_KEY = Read-Host -MaskInput "Oathbreaker API key"
 
 Copy `crush.json` into your project folder. If you already have a `crush.json` or `.crush.json`, merge the `oathbreaker` entry under `providers` into it, and keep or replace the `models` section as you prefer.
 
-Start Crush from that folder. The Oathbreaker models appear in the model picker (`Ctrl+L`) under **Oathbreaker AI**. To use a cheaper large model, pick GLM-5.3, DeepSeek V4.1 Flash 1214 or Qwen4-35B-A3B there, or change `models.large.model` in the file.
+Start Crush from that folder. The Oathbreaker models appear in the model picker (`Ctrl+L`) under **Oathbreaker AI**. To use a cheaper large model, pick GLM-5.4, DeepSeek V4.1 Flash 1214 or Qwen4-35B-A3B there, or change `models.large.model` in the file.
 
 ## Check it works
 
@@ -43,6 +43,6 @@ Expected reply: `OK`. Your console's **Usage** tab then shows the request. `unau
 ## Limits
 
 - Crush runs its tools, such as file edits and shell commands, on your computer as usual.
-- No image input: the API reads text only, so leave screenshots out of the conversation.
-- Context windows are the `context_length` values at `GET https://oathbreaker.ai/v1/models`: 1,048,576 tokens for the GLM models and 524,288 for DeepSeek V4.1 Flash, DeepSeek Fast, DeepSeek V4.1 Flash 1214, Kimi K3.1 Pro and Qwen4-35B-A3B. Crush summarizes the conversation as it nears the window.
+- Every model except `oathbreaker-glm-5.3` reads images, and the file switches image input on for them. `oathbreaker-glm-5.3` reads text only and rejects an image with HTTP 400.
+- Context windows are the `context_length` values at `GET https://oathbreaker.ai/v1/models`: 1,048,576 tokens for the GLM models and 524,288 for DeepSeek V4.1 Flash 1214, DeepSeek Fast, Kimi K3.1 Pro and Qwen4-35B-A3B. Crush summarizes the conversation as it nears the window.
 - Prices in the file are list prices per million tokens; the [pricing page](https://oathbreaker.ai/pricing) is current, and members pay less than list.

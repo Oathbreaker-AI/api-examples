@@ -7,9 +7,10 @@ Small examples for [Oathbreaker AI](https://oathbreaker.ai), a prepaid model API
 | API format | OpenAI Chat Completions: `POST https://oathbreaker.ai/v1/chat/completions` |
 | Base URL | `https://oathbreaker.ai/v1`. The host is `oathbreaker.ai`, with no `api.` subdomain. `ai.oathbreaker/oathbreaker` is the MCP Registry name of the [MCP server](https://github.com/Oathbreaker-AI/oathbreaker-mcp), not a hostname. |
 | Authentication | `Authorization: Bearer <key>`, with the key kept in `OATHBREAKER_API_KEY` |
-| Models | `oathbreaker-glm-5.3`, `oathbreaker-glm-5.3-flash`, `oathbreaker-deepseek-v4.1-flash`, `oathbreaker-deepseek-v4.1-flash-fast`, `oathbreaker-deepseek-v4.1-flash-1214`, `oathbreaker-kimi-k3.1-pro`, `oathbreaker-qwen4-35b-a3b` |
+| Models | `oathbreaker-glm-5.4`, `oathbreaker-glm-5.3`, `oathbreaker-glm-5.3-flash`, `oathbreaker-deepseek-v4.1-flash-1214`, `oathbreaker-deepseek-v4.1-flash-fast`, `oathbreaker-kimi-k3.1-pro`, `oathbreaker-qwen4-35b-a3b` |
 | Other formats | `POST /v1/responses` (stateless, for Codex) and `POST /v1/messages` (Anthropic format, for Claude Code). These examples use Chat Completions. |
-| Not offered | Legacy Completions, embeddings, image and audio input |
+| Image input | PNG, JPEG, WebP or GIF as base64 data URLs, on every model except `oathbreaker-glm-5.3` ([how to send one](https://oathbreaker.ai/docs#images)) |
+| Not offered | Legacy Completions, embeddings and audio input |
 
 The JavaScript and Python examples below need no packages, and the curl request needs only curl. The C++ example uses libcurl and nlohmann/json. The SDK and framework guides each install the one package they are about.
 
@@ -17,15 +18,15 @@ The JavaScript and Python examples below need no packages, and the curl request 
 
 | Model | Context window to configure | Max output |
 |---|---|---|
+| [`oathbreaker-glm-5.4`](https://oathbreaker.ai/models/glm-5-4-abliterated) ([guide and setup files](https://github.com/Oathbreaker-AI/glm-5.4-abliterated)) | 1,048,576 tokens | 32,768 |
 | [`oathbreaker-glm-5.3`](https://oathbreaker.ai/models/glm-5-3-abliterated) | 1,048,576 tokens | 32,768 |
 | [`oathbreaker-glm-5.3-flash`](https://oathbreaker.ai/models/glm-5-3-flash-abliterated) | 1,048,576 tokens | 32,768 |
-| [`oathbreaker-deepseek-v4.1-flash`](https://oathbreaker.ai/models/deepseek-v4-1-flash-abliterated) | 524,288 tokens | 32,768 |
-| `oathbreaker-deepseek-v4.1-flash-fast` | 524,288 tokens | 32,768 |
 | [`oathbreaker-deepseek-v4.1-flash-1214`](https://oathbreaker.ai/models/deepseek-v4-1-flash-1214-abliterated) | 524,288 tokens | 32,768 |
+| `oathbreaker-deepseek-v4.1-flash-fast` | 524,288 tokens | 32,768 |
 | [`oathbreaker-kimi-k3.1-pro`](https://oathbreaker.ai/models/kimi-k3-1-pro-abliterated) | 524,288 tokens | 24,576 |
 | [`oathbreaker-qwen4-35b-a3b`](https://oathbreaker.ai/models/qwen4-35b-a3b-abliterated) | 524,288 tokens | 24,576 |
 
-Input and requested output share each window, and the output budget includes reasoning. The DeepSeek, Kimi and Qwen4-35B-A3B models admit a request by an estimate of its input tokens plus safety headroom and requested output, within a budget of 1,048,576 tokens. The estimate can run ahead of a framework's own count, so the table gives half the budget, the `context_length` that `GET https://oathbreaker.ai/v1/models` reports without a key. DeepSeek V4.1 Flash Fast serves the 1017 checkpoint on a faster route. Prices are on the [pricing page](https://oathbreaker.ai/pricing), and the [model limits](https://oathbreaker.ai/docs#model) list the current values.
+Input and requested output share each window, and the output budget includes reasoning. The DeepSeek, Kimi and Qwen4-35B-A3B models admit a request by an estimate of its input tokens plus safety headroom and requested output, within a budget of 1,048,576 tokens. The estimate can run ahead of a framework's own count, so the table gives half the budget, the `context_length` that `GET https://oathbreaker.ai/v1/models` reports without a key. DeepSeek V4.1 Flash Fast serves the 1017 checkpoint on a faster route. The older name `oathbreaker-deepseek-v4.1-flash` keeps working and answers with DeepSeek V4.1 Flash 1214. Prices are on the [pricing page](https://oathbreaker.ai/pricing), and the [model limits](https://oathbreaker.ai/docs#model) list the current values.
 
 ## Before you start
 
