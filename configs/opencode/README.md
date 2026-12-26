@@ -56,7 +56,7 @@ Expected reply: `OK`. Your console's **Usage** tab then shows the request.
 - OpenCode runs its tools, such as file edits and shell commands, on your computer as usual.
 - Every model except `oathbreaker-glm-5.3` reads images, and both files switch image input on for them, so you can attach a screenshot. `oathbreaker-glm-5.3` reads text only and rejects an image with HTTP 400.
 - No built-in web search: the models cannot search the web themselves; any search has to come from a tool OpenCode runs.
-- `oathbreaker-glm-5.4` and `oathbreaker-glm-5.3` have a 1,048,576-token context. The DeepSeek, Kimi and Qwen4 models have a 524,288-token planning window inside a 1,048,576-token budget (the `context_length` at `/v1/models`). If a request is too long, run `/compact` or start a new session.
+- The GLM and DeepSeek models have a 1,048,576-token context. Kimi and Qwen4 have a 524,288-token planning window inside a 1,048,576-token budget (the `context_length` at `/v1/models`). If a request is too long, run `/compact` or start a new session.
 - No Oathbreaker models in `/models` means OpenCode did not load the config: start it from the folder that holds `opencode.json`, check that the file is valid JSON, and use the config that matches `opencode --version`.
 
 Error messages and fixes are in the [full guide](https://oathbreaker.ai/agents/opencode#limits).

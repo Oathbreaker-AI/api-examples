@@ -3,7 +3,7 @@
 # Codex reads the key from OATHBREAKER_API_KEY in the terminal environment.
 # Full guide: https://oathbreaker.ai/agents/codex
 #
-# If a DeepSeek, Kimi or Qwen4 model is your default, use
+# If Kimi or Qwen4 is your default, use
 # model_context_window = 524288 and model_auto_compact_token_limit = 367001.
 
 model = "oathbreaker-glm-5.3"

@@ -21,11 +21,11 @@
     },
     {
       "name": "oathbreaker-deepseek-v4.1-flash-1214",
-      "context_limit": 524288
+      "context_limit": 1048576
     },
     {
       "name": "oathbreaker-deepseek-v4.1-flash-fast",
-      "context_limit": 524288
+      "context_limit": 1048576
     },
     {
       "name": "oathbreaker-kimi-k3.1-pro",

@@ -124,7 +124,7 @@
             "output": 1.2,
             "cache_hit": 0.05
           },
-          "context_window": 524288,
+          "context_window": 1048576,
           "default_max_tokens": 32768,
           "reasoning": {
             "thinking": "always",
@@ -157,7 +157,7 @@
             "output": 1.5,
             "cache_hit": 0.05
           },
-          "context_window": 524288,
+          "context_window": 1048576,
           "default_max_tokens": 32768,
           "reasoning": {
             "thinking": "always",

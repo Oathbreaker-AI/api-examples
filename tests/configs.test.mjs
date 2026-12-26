@@ -14,7 +14,7 @@ test('OpenCode configs list every model with the setup guide limits and read the
     assert.equal(provider[optionsKey].apiKey, '{env:OATHBREAKER_API_KEY}', file);
     assert.deepEqual(Object.keys(provider.models), MODELS, file);
     for (const [id, model] of Object.entries(provider.models)) {
-      const context = id.includes('glm') ? 1048576 : 524288;
+      const context = id.includes('glm') || id.includes('deepseek') ? 1048576 : 524288;
       assert.deepEqual(model.limit, { context, output: id.includes('qwen4') || id.includes('kimi') ? 24576 : 32768 }, `${file} ${id}`);
       const input = model.modalities?.input ?? model.capabilities?.input ?? ['text'];
       assert.deepEqual(input, readsImages(id) ? ['text', 'image'] : ['text'], `${file} ${id}`);
@@ -41,7 +41,7 @@ test('Claude Code scripts use the Messages base URL without /v1 and copy the key
   }
 });
 
-const contextFor = id => id.includes('glm') ? 1048576 : 524288;
+const contextFor = id => id.includes('glm') || id.includes('deepseek') ? 1048576 : 524288;
 
 test('Crush config lists every model with the setup guide limits and reads the key from the environment', () => {
   const config = JSON.parse(read('crush/crush.json'));

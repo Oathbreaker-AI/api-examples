@@ -54,7 +54,7 @@ To make it the default model for indexes, query engines and agents, set `Setting
 | `api_key` | Your Oathbreaker key, kept in `OATHBREAKER_API_KEY` |
 | `model` | `oathbreaker-glm-5.3`, or any model in the [main README](../README.md#models) |
 | `is_chat_model` | `True` |
-| `context_window` | `1048576` for GLM, `524288` for the DeepSeek, Kimi and Qwen4 models |
+| `context_window` | `1048576` for the GLM and DeepSeek models, `524288` for Kimi and Qwen4 |
 
 ## Run the example
 
@@ -75,7 +75,7 @@ One `POST https://oathbreaker.ai/v1/chat/completions` with `model`, `messages`, 
 - **`is_chat_model=True` is required.** Without it `OpenAILike` calls the legacy Completions endpoint, which Oathbreaker does not offer, and the request fails with `unsupported_endpoint`.
 - **`api_base` is required.** Without it `OpenAILike` sends the request, and the key you passed, to OpenAI's own endpoint.
 - **OpenAI settings in the environment go along.** `OpenAILike` sends `OPENAI_ORG_ID`, `OPENAI_PROJECT_ID` and the headers in `OPENAI_CUSTOM_HEADERS` from the environment, and falls back to `OPENAI_API_KEY` when no `api_key` is passed. The package reads none of them.
-- **Set the context window.** `OpenAILike` assumes 3,900 tokens unless told otherwise, and LlamaIndex sizes the prompts it builds to fit that. The GLM models have a 1,048,576-token window that input and requested output share. Use 524,288 for the DeepSeek, Kimi and Qwen4 models, half of their admission budget ([models](../README.md#models)). The [model limits](https://oathbreaker.ai/docs#model) list the current values.
+- **Set the context window.** `OpenAILike` assumes 3,900 tokens unless told otherwise, and LlamaIndex sizes the prompts it builds to fit that. The GLM and DeepSeek models have a 1,048,576-token window that input and requested output share. Use 524,288 for Kimi and Qwen4, half of their admission budget ([models](../README.md#models)). The [model limits](https://oathbreaker.ai/docs#model) list the current values.
 - **Turn off automatic retries.** With the defaults, one failing call reached a local stand-in server 12 times. `max_retries=0` sends it once. A timeout does not prove that nothing was processed: [check usage before you repeat a request](https://oathbreaker.ai/docs#errors).
 - **Allow long generations.** `OpenAILike` gives up after 60 seconds by default. A generation can run for up to ten minutes; the example waits 650 seconds.
 - **The output budget includes reasoning.** `max_tokens` covers the model's reasoning and its answer together, so set it yourself instead of relying on a default. If reasoning uses it up, the finish reason is `length` and the content can be empty; the example reads it from `response.raw.choices[0].finish_reason` and treats that as a failure.

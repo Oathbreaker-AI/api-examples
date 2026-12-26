@@ -71,7 +71,7 @@
             ]
           },
           "limit": {
-            "context": 524288,
+            "context": 1048576,
             "output": 32768
           }
         },
@@ -88,7 +88,7 @@
             ]
           },
           "limit": {
-            "context": 524288,
+            "context": 1048576,
             "output": 32768
           }
         },
