@@ -39,7 +39,7 @@ PowerShell:
 . .\configs\claude-code\oathbreaker.ps1
 ```
 
-The file sends every Claude Code request to Oathbreaker: the main model, the `opus` and `sonnet` aliases, and background tasks, which use the `haiku` alias (`oathbreaker-glm-5.3-flash` here). `CLAUDE_CODE_AUTO_COMPACT_WINDOW=100000` makes Claude Code compact a long conversation before it reaches the context limit. The base URL has no `/v1` because Claude Code adds `/v1/messages` itself.
+The file sends every Claude Code request to Oathbreaker: the main model, the `opus` and `sonnet` aliases, and background tasks, which use the `haiku` alias (`oathbreaker-glm-5.3-flash` here). `CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000` lets a conversation grow to about 167,000 tokens before Claude Code compacts it. The base URL has no `/v1` because Claude Code adds `/v1/messages` itself.
 
 Then run `claude` from your project folder. Inside Claude Code, `/status` should show the Oathbreaker base URL.
 
