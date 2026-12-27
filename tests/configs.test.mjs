@@ -6,6 +6,7 @@ const root = new URL('../configs/', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
 const MODELS = ['oathbreaker-glm-5.4', 'oathbreaker-glm-5.3', 'oathbreaker-glm-5.3-flash', 'oathbreaker-deepseek-v4.1-flash-1214', 'oathbreaker-deepseek-v4.1-flash-fast', 'oathbreaker-kimi-k3.1-pro', 'oathbreaker-qwen4-35b-a3b'];
 const readsImages = id => id !== 'oathbreaker-glm-5.3';
+const contextFor = id => id.includes('glm') || id.includes('deepseek') ? 1048576 : 524288;
 
 test('OpenCode configs list every model with the setup guide limits and read the key from the environment', () => {
   for (const [file, providersKey, optionsKey] of [['opencode/opencode.json', 'provider', 'options'], ['opencode/2.x/opencode.json', 'providers', 'settings']]) {
@@ -32,6 +33,26 @@ test('Codex config uses the Responses API, top-level keys first, and the environ
   assert.ok(lines.indexOf('model_auto_compact_token_limit = 734003') < lines.indexOf('[model_providers.oathbreaker]'));
 });
 
+test('Codex model file lists every model with its real window and compacts where Codex does today', () => {
+  const { models } = JSON.parse(read('codex/oathbreaker-models.json'));
+  assert.deepEqual(models.map(model => model.slug).sort(), [...MODELS].sort());
+  assert.deepEqual(models.map(model => model.priority), models.map((_, index) => index + 1));
+  for (const model of models) {
+    const id = model.slug;
+    assert.equal(model.context_window, contextFor(id), id);
+    assert.equal(model.max_context_window, contextFor(id), id);
+    assert.equal(model.auto_compact_token_limit, 244800, id);
+    assert.deepEqual(model.input_modalities, readsImages(id) ? ['text', 'image'] : ['text'], id);
+    assert.deepEqual(model.supported_reasoning_levels.map(level => level.effort), ['low', 'high', 'max'], id);
+    // Codex refuses a catalog entry without instructions, and offers no update_plan tool by default.
+    assert.match(model.base_instructions, /^You are a coding agent running in the Codex CLI/, id);
+    assert.doesNotMatch(model.base_instructions, /update_plan/, id);
+  }
+  const lines = read('codex/config.toml').split('\n');
+  const line = lines.indexOf('# model_catalog_json = "~/.codex/oathbreaker-models.json"');
+  assert.ok(line > 0 && line < lines.indexOf('[model_providers.oathbreaker]'));
+});
+
 test('Claude Code scripts use the Messages base URL without /v1 and copy the key from the environment', () => {
   for (const file of ['claude-code/oathbreaker.sh', 'claude-code/oathbreaker.ps1']) {
     const text = read(file);
@@ -40,8 +61,6 @@ test('Claude Code scripts use the Messages base URL without /v1 and copy the key
     assert.match(text, /ANTHROPIC_DEFAULT_HAIKU_MODEL\s*=\s*"?oathbreaker-glm-5\.3-flash"?\s*$/m, file);
   }
 });
-
-const contextFor = id => id.includes('glm') || id.includes('deepseek') ? 1048576 : 524288;
 
 test('Crush config lists every model with the setup guide limits and reads the key from the environment', () => {
   const config = JSON.parse(read('crush/crush.json'));

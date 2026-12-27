@@ -5,7 +5,7 @@ Copy-ready settings for running coding agents on Oathbreaker's abliterated model
 | Agent | What you copy | Oathbreaker endpoint | Full guide |
 |---|---|---|---|
 | [Claude Code](claude-code/) | [`oathbreaker.sh`](claude-code/oathbreaker.sh) or [`oathbreaker.ps1`](claude-code/oathbreaker.ps1) | `/v1/messages` (Anthropic Messages) | [oathbreaker.ai/agents/claude-code](https://oathbreaker.ai/agents/claude-code) |
-| [Codex](codex/) | [`config.toml`](codex/config.toml) into `~/.codex/` | `/v1/responses` | [oathbreaker.ai/agents/codex](https://oathbreaker.ai/agents/codex) |
+| [Codex](codex/) | [`config.toml`](codex/config.toml) and [`oathbreaker-models.json`](codex/oathbreaker-models.json) into `~/.codex/` | `/v1/responses` | [oathbreaker.ai/agents/codex](https://oathbreaker.ai/agents/codex) |
 | [OpenCode](opencode/) | [`opencode.json`](opencode/opencode.json) (1.x) or [`2.x/opencode.json`](opencode/2.x/opencode.json) | `/v1/chat/completions` | [oathbreaker.ai/agents/opencode](https://oathbreaker.ai/agents/opencode) |
 | [Hermes](hermes/) | Wizard values and [`recommended-settings.sh`](hermes/recommended-settings.sh) | `/v1/chat/completions` | [oathbreaker.ai/agents](https://oathbreaker.ai/agents#hermes) |
 | [Crush](crush/) | [`crush.json`](crush/crush.json) | `/v1/chat/completions` | This folder's [README](crush/README.md) |

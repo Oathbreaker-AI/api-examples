@@ -7,6 +7,8 @@ Add Oathbreaker to Codex as a model provider over the Responses API, `https://oa
 | File | Use it for |
 |---|---|
 | [`config.toml`](config.toml) | Copy to `~/.codex/config.toml`, or merge into the one you have |
+| [`oathbreaker-models.json`](oathbreaker-models.json) | Copy to `~/.codex/`: each model's real context window, image input and reasoning levels ([why](#use-the-full-context-window)) |
+| [`build-models.mjs`](build-models.mjs) | Rebuilds the model file from Oathbreaker's live model list |
 
 ## Before you start
 
@@ -34,7 +36,7 @@ mkdir -p ~/.codex && cp -n configs/codex/config.toml ~/.codex/config.toml
 
 If the file already has settings, merge these in instead. The four lines before `[model_providers.oathbreaker]` are top-level keys: put them above the first `[section]` in the file, and replace any existing `model` or `model_provider` line.
 
-The config adds Oathbreaker as a model provider, makes it the default, and tells Codex the context window to plan for, so it compacts long conversations before they reach the limit. Codex appends `/responses` to the base URL.
+The config adds Oathbreaker as a model provider and makes it the default. Codex appends `/responses` to the base URL.
 
 Then run `codex` from your project folder. To pick a model for one run, use `--model` (or `-m`):
 
@@ -43,6 +45,41 @@ codex --model oathbreaker-kimi-k3.1-pro
 ```
 
 When Kimi or Qwen4 is your default, set `model_context_window = 524288` and `model_auto_compact_token_limit = 367001` instead, so Codex plans with that model's window. The GLM and DeepSeek models use the file's `1048576` and `734003`.
+
+## Use the full context window
+
+Codex plans any model it doesn't know at 272,000 tokens at most. `model_context_window` can lower that number but not raise it, so on `config.toml` alone Codex 0.180.0 compacts at 244,800 tokens and prints `Model metadata for ... not found`. The model file gives Codex the real window:
+
+```sh
+cp configs/codex/oathbreaker-models.json ~/.codex/
+```
+
+Then load it with one more top-level line in `~/.codex/config.toml`, above the first `[section]`:
+
+```toml
+model_catalog_json = "~/.codex/oathbreaker-models.json"
+```
+
+`model_auto_compact_token_limit` now decides how long a session runs. Measured with Codex 0.180.0:
+
+| `model_auto_compact_token_limit` | GLM and DeepSeek compact at | Kimi and Qwen4 compact at |
+|---|---|---|
+| `734003` (in `config.toml`) | 734,003 | 471,859 |
+| `367001` (recommended on Kimi and Qwen4) | 367,001 | 367,001 |
+| Line removed | 244,800 | 244,800 |
+
+A longer session keeps more of your code in view, and each turn costs more, because Codex resends the conversation every time. At 734,003 tokens the cached input of one turn is about $0.22 on GLM and $0.04 on DeepSeek V4.1 Flash 1214. Remove the line for shorter, cheaper sessions.
+
+The file also adds the seven models to `/model`, with their reasoning levels (`low`, `high`, `max`; it starts at `high`). While it is loaded it replaces Codex's own model list, so use a profile if you switch between the two.
+
+## Keep your normal Codex as it is
+
+Save the config as a profile instead. Plain `codex` doesn't change:
+
+```sh
+cp -n configs/codex/config.toml ~/.codex/oathbreaker.config.toml
+codex --profile oathbreaker
+```
 
 ## Check it works
 
@@ -66,4 +103,8 @@ Error messages and fixes are in the [full guide](https://oathbreaker.ai/agents/c
 
 ## Switch back
 
-Remove or comment out the `model`, `model_provider`, `model_context_window` and `model_auto_compact_token_limit` lines. The `[model_providers.oathbreaker]` section can stay, ready for `codex -c model_provider=oathbreaker`.
+Remove or comment out the `model`, `model_provider`, `model_context_window`, `model_auto_compact_token_limit` and `model_catalog_json` lines. The `[model_providers.oathbreaker]` section can stay, ready for `codex -c model_provider=oathbreaker`.
+
+## Credits
+
+`oathbreaker-models.json` contains the default instructions from OpenAI's Codex, under the Apache License 2.0. See [NOTICE.md](NOTICE.md).
