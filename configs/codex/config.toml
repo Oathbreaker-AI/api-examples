@@ -5,11 +5,15 @@
 #
 # If Kimi or Qwen4 is your default, use
 # model_context_window = 524288 and model_auto_compact_token_limit = 367001.
+#
+# Codex plans a model it doesn't know at 272,000 tokens at most. For the full window, copy
+# oathbreaker-models.json to ~/.codex/ and uncomment the model_catalog_json line.
 
 model = "oathbreaker-glm-5.3"
 model_provider = "oathbreaker"
 model_context_window = 1048576
 model_auto_compact_token_limit = 734003
+# model_catalog_json = "~/.codex/oathbreaker-models.json"
 
 [model_providers.oathbreaker]
 name = "Oathbreaker"
