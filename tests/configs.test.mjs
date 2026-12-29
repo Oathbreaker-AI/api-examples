@@ -4,9 +4,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 const root = new URL('../configs/', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
-const MODELS = ['oathbreaker-glm-5.4', 'oathbreaker-glm-5.3', 'oathbreaker-glm-5.3-flash', 'oathbreaker-deepseek-v4.1-flash-1214', 'oathbreaker-deepseek-v4.1-flash-fast', 'oathbreaker-kimi-k3.1-pro', 'oathbreaker-qwen4-35b-a3b'];
-const readsImages = id => id !== 'oathbreaker-glm-5.3';
-const contextFor = id => id.includes('glm') || id.includes('deepseek') ? 1048576 : 524288;
+const MODELS = ['oathbreaker-glm-5.4', 'oathbreaker-glm-5.3', 'oathbreaker-glm-5.3-flash', 'oathbreaker-deepseek-v4.1-flash-1214', 'oathbreaker-deepseek-v4.1-flash-fast', 'oathbreaker-kimi-k3.1-pro', 'oathbreaker-qwen4-35b-a3b', 'oathbreaker-hy4.1-flash'];
+const readsImages = id => id !== 'oathbreaker-glm-5.3' && id !== 'oathbreaker-hy4.1-flash';
+const contextFor = id => id.includes('glm') || id.includes('deepseek') ? 1048576 : id.includes('hy4.1') ? 356882 : 524288;
 
 test('OpenCode configs list every model with the setup guide limits and read the key from the environment', () => {
   for (const [file, providersKey, optionsKey] of [['opencode/opencode.json', 'provider', 'options'], ['opencode/2.x/opencode.json', 'providers', 'settings']]) {
@@ -15,7 +15,7 @@ test('OpenCode configs list every model with the setup guide limits and read the
     assert.equal(provider[optionsKey].apiKey, '{env:OATHBREAKER_API_KEY}', file);
     assert.deepEqual(Object.keys(provider.models), MODELS, file);
     for (const [id, model] of Object.entries(provider.models)) {
-      const context = id.includes('glm') || id.includes('deepseek') ? 1048576 : 524288;
+      const context = contextFor(id);
       assert.deepEqual(model.limit, { context, output: id.includes('qwen4') || id.includes('kimi') ? 24576 : 32768 }, `${file} ${id}`);
       const input = model.modalities?.input ?? model.capabilities?.input ?? ['text'];
       assert.deepEqual(input, readsImages(id) ? ['text', 'image'] : ['text'], `${file} ${id}`);

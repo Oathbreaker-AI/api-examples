@@ -24,6 +24,7 @@ const MENU = [
   ['oathbreaker-glm-5.3-flash', 'GLM-5.3 Flash Abliterated', 'Reviews, summaries and background tasks. Reads images.'],
   ['oathbreaker-deepseek-v4.1-flash-fast', 'DeepSeek V4.1 Flash Fast Abliterated', 'Quick background tasks. Reads images.'],
   ['oathbreaker-qwen4-35b-a3b', 'Qwen4 35B-A3B Abliterated', 'Bulk work at the lowest token price. Reads images.'],
+  ['oathbreaker-hy4.1-flash', 'Hy4.1 Flash Abliterated', 'Everyday work at the lowest token price. Text only.'],
 ];
 
 async function get(url) {

@@ -125,6 +125,22 @@
             "context": 524288,
             "output": 24576
           }
+        },
+        "oathbreaker-hy4.1-flash": {
+          "name": "oathbreaker-hy4.1-flash",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 356882,
+            "output": 32768
+          }
         }
       }
     }

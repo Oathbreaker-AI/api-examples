@@ -247,6 +247,39 @@
             "vision": true,
             "audio": false
           }
+        },
+        {
+          "id": "oathbreaker-hy4.1-flash",
+          "name": "Hy4.1 Flash Abliterated",
+          "pricing": {
+            "input": 0.16,
+            "output": 0.48,
+            "cache_hit": 0.02
+          },
+          "context_window": 356882,
+          "default_max_tokens": 32768,
+          "reasoning": {
+            "thinking": "always",
+            "effort_levels": [
+              {
+                "value": "low",
+                "display": "Low"
+              },
+              {
+                "value": "high",
+                "display": "High"
+              },
+              {
+                "value": "max",
+                "display": "Max"
+              }
+            ],
+            "default_effort_level": "high"
+          },
+          "capabilities": {
+            "vision": false,
+            "audio": false
+          }
         }
       ]
     }

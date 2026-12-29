@@ -6,7 +6,7 @@ Add Oathbreaker to [goose](https://goose-docs.ai/docs/quickstart) as a custom Op
 |---|---|
 | [`custom_oathbreaker.json`](custom_oathbreaker.json) | Copy into goose's `custom_providers` folder |
 
-The file lists all seven Oathbreaker models with their context windows and reads your key from `OATHBREAKER_API_KEY`. It points at goose's built-in Oathbreaker AI catalog entry, so goose can use that entry's model details.
+The file lists all eight Oathbreaker models with their context windows and reads your key from `OATHBREAKER_API_KEY`. It points at goose's built-in Oathbreaker AI catalog entry, so goose can use that entry's model details.
 
 ## Before you start
 
@@ -54,5 +54,5 @@ Expected reply: `OK`. Your console's **Usage** tab then shows the request. To ma
 
 - goose runs its extensions, such as file edits and shell commands, on your computer as usual.
 - Every model except `oathbreaker-glm-5.3` reads images. `oathbreaker-glm-5.3` reads text only and rejects an image with HTTP 400.
-- Context windows are the `context_length` values at `GET https://oathbreaker.ai/v1/models`: 1,048,576 tokens for the GLM and DeepSeek models and 524,288 for Kimi K3.1 Pro and Qwen4-35B-A3B.
+- Context windows are the `context_length` values at `GET https://oathbreaker.ai/v1/models`: 1,048,576 tokens for the GLM and DeepSeek models, 524,288 for Kimi K3.1 Pro and Qwen4-35B-A3B, and 356,882 for Hy4.1 Flash.
 - Prices are on the [pricing page](https://oathbreaker.ai/pricing).

@@ -44,7 +44,7 @@ Then run `codex` from your project folder. To pick a model for one run, use `--m
 codex --model oathbreaker-kimi-k3.1-pro
 ```
 
-When Kimi or Qwen4 is your default, set `model_context_window = 524288` and `model_auto_compact_token_limit = 367001` instead, so Codex plans with that model's window. The GLM and DeepSeek models use the file's `1048576` and `734003`.
+When Kimi or Qwen4 is your default, set `model_context_window = 524288` and `model_auto_compact_token_limit = 367001` instead, so Codex plans with that model's window. The GLM and DeepSeek models use the file's `1048576` and `734003`. For Hy4.1 Flash the same rule gives `model_context_window = 356882` and `model_auto_compact_token_limit = 249817`.
 
 ## Use the full context window
 
@@ -70,7 +70,7 @@ model_catalog_json = "~/.codex/oathbreaker-models.json"
 
 A longer session keeps more of your code in view, and each turn costs more, because Codex resends the conversation every time. At 734,003 tokens the cached input of one turn is about $0.22 on GLM and $0.04 on DeepSeek V4.1 Flash 1214. Remove the line for shorter, cheaper sessions.
 
-The file also adds the seven models to `/model`, with their reasoning levels (`low`, `high`, `max`; it starts at `high`). While it is loaded it replaces Codex's own model list, so use a profile if you switch between the two.
+The file also adds the eight models to `/model`, with their reasoning levels (`low`, `high`, `max`; it starts at `high`). While it is loaded it replaces Codex's own model list, so use a profile if you switch between the two.
 
 ## Keep your normal Codex as it is
 
@@ -97,7 +97,7 @@ Expected reply: `OK`. Your console's **Usage** tab then shows the request.
 - No web search: Codex's web search is a hosted tool, so it is left out of requests.
 - Every model except `oathbreaker-glm-5.3` reads images. To work with screenshots, start Codex with `--model oathbreaker-glm-5.4`. On `oathbreaker-glm-5.3`, attached images are replaced with a short note.
 - The Responses endpoint keeps no conversation state between requests: Codex sends the full conversation each turn, and `previous_response_id` is not accepted.
-- The GLM and DeepSeek models have a 1,048,576-token context. Kimi and Qwen4 have a 524,288-token planning window inside a 1,048,576-token budget (the `context_length` at `/v1/models`). If a request is too long, run `/compact` or start a new session with `/new`.
+- The GLM and DeepSeek models have a 1,048,576-token context. Kimi and Qwen4 have a 524,288-token planning window inside a 1,048,576-token budget, and Hy4.1 Flash has 356,882 inside 713,765 (the `context_length` at `/v1/models`). If a request is too long, run `/compact` or start a new session with `/new`.
 
 Error messages and fixes are in the [full guide](https://oathbreaker.ai/agents/codex#limits).
 

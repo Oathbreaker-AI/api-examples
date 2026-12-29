@@ -9,7 +9,7 @@ Add Oathbreaker to OpenCode as an OpenAI-compatible provider. OpenCode sends req
 | [`opencode.json`](opencode.json) | OpenCode 1.x |
 | [`2.x/opencode.json`](2.x/opencode.json) | OpenCode 2.x, which renamed the provider fields |
 
-Run `opencode --version` to see which one you need. Both list all seven Oathbreaker models with the context and output limits OpenCode should plan for, and both read your key from `OATHBREAKER_API_KEY`.
+Run `opencode --version` to see which one you need. Both list all eight Oathbreaker models with the context and output limits OpenCode should plan for, and both read your key from `OATHBREAKER_API_KEY`.
 
 ## Before you start
 
@@ -39,7 +39,7 @@ From that folder, start OpenCode with an Oathbreaker model:
 opencode --model oathbreaker/oathbreaker-glm-5.3
 ```
 
-The provider name comes first, then the model identifier. You can also choose any of the seven models from `/models` inside OpenCode.
+The provider name comes first, then the model identifier. You can also choose any of the eight models from `/models` inside OpenCode.
 
 ## Check it works
 
@@ -56,7 +56,7 @@ Expected reply: `OK`. Your console's **Usage** tab then shows the request.
 - OpenCode runs its tools, such as file edits and shell commands, on your computer as usual.
 - Every model except `oathbreaker-glm-5.3` reads images, and both files switch image input on for them, so you can attach a screenshot. `oathbreaker-glm-5.3` reads text only and rejects an image with HTTP 400.
 - No built-in web search: the models cannot search the web themselves; any search has to come from a tool OpenCode runs.
-- The GLM and DeepSeek models have a 1,048,576-token context. Kimi and Qwen4 have a 524,288-token planning window inside a 1,048,576-token budget (the `context_length` at `/v1/models`). If a request is too long, run `/compact` or start a new session.
+- The GLM and DeepSeek models have a 1,048,576-token context. Kimi and Qwen4 have a 524,288-token planning window inside a 1,048,576-token budget, and Hy4.1 Flash has 356,882 inside 713,765 (the `context_length` at `/v1/models`). If a request is too long, run `/compact` or start a new session.
 - No Oathbreaker models in `/models` means OpenCode did not load the config: start it from the folder that holds `opencode.json`, check that the file is valid JSON, and use the config that matches `opencode --version`.
 
 Error messages and fixes are in the [full guide](https://oathbreaker.ai/agents/opencode#limits).
