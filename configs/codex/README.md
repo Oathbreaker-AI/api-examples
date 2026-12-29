@@ -70,7 +70,7 @@ model_catalog_json = "~/.codex/oathbreaker-models.json"
 
 A longer session keeps more of your code in view, and each turn costs more, because Codex resends the conversation every time. At 734,003 tokens the cached input of one turn is about $0.22 on GLM and $0.04 on DeepSeek V4.1 Flash 1214. Remove the line for shorter, cheaper sessions.
 
-The file also adds the seven models to `/model`, with their reasoning levels (`low`, `high`, `max`; it starts at `high`). While it is loaded it replaces Codex's own model list, so use a profile if you switch between the two.
+The file also adds the eight models to `/model`, with their reasoning levels (`low`, `high`, `max`; it starts at `high`). While it is loaded it replaces Codex's own model list, so use a profile if you switch between the two.
 
 ## Keep your normal Codex as it is
 

@@ -6,7 +6,7 @@ Add Oathbreaker to [Crush](https://github.com/charmbracelet/crush) as an OpenAI-
 |---|---|
 | [`crush.json`](crush.json) | Copy into your project folder as `crush.json`, or into `~/.config/crush/crush.json` for every project |
 
-The file lists all seven Oathbreaker models with their context windows, output budgets, effort levels and list prices, so Crush can show what a session costs. It sets Kimi K3.1 Pro as the large model and GLM-5.3 Flash as the small one, and reads your key from `OATHBREAKER_API_KEY`.
+The file lists all eight Oathbreaker models with their context windows, output budgets, effort levels and list prices, so Crush can show what a session costs. It sets Kimi K3.1 Pro as the large model and GLM-5.3 Flash as the small one, and reads your key from `OATHBREAKER_API_KEY`.
 
 ## Before you start
 

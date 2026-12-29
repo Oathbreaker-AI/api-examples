@@ -6,7 +6,7 @@ Add Oathbreaker to [goose](https://goose-docs.ai/docs/quickstart) as a custom Op
 |---|---|
 | [`custom_oathbreaker.json`](custom_oathbreaker.json) | Copy into goose's `custom_providers` folder |
 
-The file lists all seven Oathbreaker models with their context windows and reads your key from `OATHBREAKER_API_KEY`. It points at goose's built-in Oathbreaker AI catalog entry, so goose can use that entry's model details.
+The file lists all eight Oathbreaker models with their context windows and reads your key from `OATHBREAKER_API_KEY`. It points at goose's built-in Oathbreaker AI catalog entry, so goose can use that entry's model details.
 
 ## Before you start
 

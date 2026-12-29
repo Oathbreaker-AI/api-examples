@@ -9,7 +9,7 @@ Add Oathbreaker to OpenCode as an OpenAI-compatible provider. OpenCode sends req
 | [`opencode.json`](opencode.json) | OpenCode 1.x |
 | [`2.x/opencode.json`](2.x/opencode.json) | OpenCode 2.x, which renamed the provider fields |
 
-Run `opencode --version` to see which one you need. Both list all seven Oathbreaker models with the context and output limits OpenCode should plan for, and both read your key from `OATHBREAKER_API_KEY`.
+Run `opencode --version` to see which one you need. Both list all eight Oathbreaker models with the context and output limits OpenCode should plan for, and both read your key from `OATHBREAKER_API_KEY`.
 
 ## Before you start
 
@@ -39,7 +39,7 @@ From that folder, start OpenCode with an Oathbreaker model:
 opencode --model oathbreaker/oathbreaker-glm-5.3
 ```
 
-The provider name comes first, then the model identifier. You can also choose any of the seven models from `/models` inside OpenCode.
+The provider name comes first, then the model identifier. You can also choose any of the eight models from `/models` inside OpenCode.
 
 ## Check it works
 
