@@ -49,6 +49,12 @@ To try another model for one session, start Claude Code with `--model`:
 claude --model oathbreaker-kimi-k3.1-pro
 ```
 
+Muse Glimmer 1.5 has a smaller window, so give it its own compaction point:
+
+```sh
+CLAUDE_CODE_AUTO_COMPACT_WINDOW=100000 claude --model oathbreaker-muse-glimmer-1.5
+```
+
 ## Check it works
 
 From your project folder, send one short request. It costs a little credit, because the agent sends its instructions and tool definitions with every request.
@@ -64,7 +70,7 @@ Expected reply: `OK`. Your console's **Usage** tab then shows the request.
 - Claude Code's tools, such as file edits and shell commands, run on your computer as usual.
 - No web search: Claude Code's web search is a hosted tool, so it is left out of requests.
 - Every model except `oathbreaker-glm-5.3` reads images, both the ones you attach and the ones Claude Code opens from a file. To work with screenshots, start it with `--model oathbreaker-glm-5.4`. On `oathbreaker-glm-5.3`, images are replaced with a short note; documents are on every model.
-- The GLM and DeepSeek models have a 1,048,576-token context. Kimi and Qwen4 have a 524,288-token planning window inside a 1,048,576-token budget, and Hy4.1 Flash has 356,882 inside 713,765 (the `context_length` at `/v1/models`). If a request is too long, run `/compact` or start fresh with `/clear`.
+- The GLM and DeepSeek models have a 1,048,576-token context. Kimi and Qwen4 have a 524,288-token planning window inside a 1,048,576-token budget, Hy4.1 Flash has 356,882 inside 713,765, and Muse Glimmer 1.5 has 131,072 inside 262,144 (the `context_length` at `/v1/models`). If a request is too long, run `/compact` or start fresh with `/clear`.
 
 Error messages and fixes are in the [full guide](https://oathbreaker.ai/agents/claude-code#limits).
 

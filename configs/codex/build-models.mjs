@@ -13,6 +13,7 @@ const MODELS = 'https://oathbreaker.ai/v1/models';
 
 // Where Codex compacts unless config.toml sets model_auto_compact_token_limit: the same point it
 // uses for a model it doesn't know (90% of 272,000), so adding this file doesn't change what a turn costs.
+// A model with a smaller window compacts at 70% of it, the share config.toml uses.
 const COMPACT_AT = 244_800;
 
 // In the order Codex's /model menu shows them.
@@ -25,6 +26,7 @@ const MENU = [
   ['oathbreaker-deepseek-v4.1-flash-fast', 'DeepSeek V4.1 Flash Fast Abliterated', 'Quick background tasks. Reads images.'],
   ['oathbreaker-qwen4-35b-a3b', 'Qwen4 35B-A3B Abliterated', 'Bulk work at the lowest token price. Reads images.'],
   ['oathbreaker-hy4.1-flash', 'Hy4.1 Flash Abliterated', 'Everyday work at the lowest token price. Text only.'],
+  ['oathbreaker-muse-glimmer-1.5', 'Muse Glimmer 1.5 Abliterated', 'Agent loops and coding at the lowest token price. Reads images.'],
 ];
 
 async function get(url) {
