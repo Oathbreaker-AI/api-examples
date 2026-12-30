@@ -7,7 +7,7 @@ Small examples for [Oathbreaker AI](https://oathbreaker.ai), a prepaid model API
 | API format | OpenAI Chat Completions: `POST https://oathbreaker.ai/v1/chat/completions` |
 | Base URL | `https://oathbreaker.ai/v1`. The host is `oathbreaker.ai`, with no `api.` subdomain. `ai.oathbreaker/oathbreaker` is the MCP Registry name of the [MCP server](https://github.com/Oathbreaker-AI/oathbreaker-mcp), not a hostname. |
 | Authentication | `Authorization: Bearer <key>`, with the key kept in `OATHBREAKER_API_KEY` |
-| Models | `oathbreaker-glm-5.4`, `oathbreaker-glm-5.3`, `oathbreaker-glm-5.3-flash`, `oathbreaker-deepseek-v4.1-flash-1214`, `oathbreaker-deepseek-v4.1-flash-fast`, `oathbreaker-kimi-k3.1-pro`, `oathbreaker-qwen4-35b-a3b`, `oathbreaker-hy4.1-flash` |
+| Models | `oathbreaker-glm-5.4`, `oathbreaker-glm-5.3`, `oathbreaker-glm-5.3-flash`, `oathbreaker-deepseek-v4.1-flash-1214`, `oathbreaker-deepseek-v4.1-flash-fast`, `oathbreaker-kimi-k3.1-pro`, `oathbreaker-qwen4-35b-a3b`, `oathbreaker-hy4.1-flash`, `oathbreaker-muse-glimmer-1.5` |
 | Other formats | `POST /v1/responses` (stateless, for Codex) and `POST /v1/messages` (Anthropic format, for Claude Code). These examples use Chat Completions. |
 | Image input | PNG, JPEG, WebP or GIF as base64 data URLs, on every model except `oathbreaker-glm-5.3` and `oathbreaker-hy4.1-flash` ([how to send one](https://oathbreaker.ai/docs#images)) |
 | Not offered | Legacy Completions, embeddings and audio input |
@@ -26,8 +26,9 @@ The JavaScript and Python examples below need no packages, and the curl request 
 | [`oathbreaker-kimi-k3.1-pro`](https://oathbreaker.ai/models/kimi-k3-1-pro-abliterated) | 524,288 tokens | 24,576 |
 | [`oathbreaker-qwen4-35b-a3b`](https://oathbreaker.ai/models/qwen4-35b-a3b-abliterated) | 524,288 tokens | 24,576 |
 | [`oathbreaker-hy4.1-flash`](https://oathbreaker.ai/models/hy4-1-flash-abliterated) | 356,882 tokens | 32,768 |
+| [`oathbreaker-muse-glimmer-1.5`](https://oathbreaker.ai/models/muse-glimmer-1-5-abliterated) | 131,072 tokens | 20,480 |
 
-Input and requested output share each window, and the output budget includes reasoning. The Kimi and Qwen4-35B-A3B models admit a request by an estimate of its input tokens plus safety headroom and requested output, within a budget of 1,048,576 tokens. The estimate can run ahead of a framework's own count, so for those two the table gives half the budget. Hy4.1 Flash is admitted the same way within a budget of 713,765 tokens, so its row gives 356,882. Every value is the `context_length` that `GET https://oathbreaker.ai/v1/models` reports without a key. DeepSeek V4.1 Flash Fast serves the 1017 checkpoint on a faster route. The older name `oathbreaker-deepseek-v4.1-flash` keeps working and answers with DeepSeek V4.1 Flash 1214. Prices are on the [pricing page](https://oathbreaker.ai/pricing), and the [model limits](https://oathbreaker.ai/docs#model) list the current values.
+Input and requested output share each window, and the output budget includes reasoning. The Kimi and Qwen4-35B-A3B models admit a request by an estimate of its input tokens plus safety headroom and requested output, within a budget of 1,048,576 tokens. The estimate can run ahead of a framework's own count, so for those two the table gives half the budget. Hy4.1 Flash is admitted the same way within a budget of 713,765 tokens, so its row gives 356,882, and Muse Glimmer 1.5 within 262,144 tokens, so its row gives 131,072. Every value is the `context_length` that `GET https://oathbreaker.ai/v1/models` reports without a key. DeepSeek V4.1 Flash Fast serves the 1017 checkpoint on a faster route. The older name `oathbreaker-deepseek-v4.1-flash` keeps working and answers with DeepSeek V4.1 Flash 1214. Prices are on the [pricing page](https://oathbreaker.ai/pricing), and the [model limits](https://oathbreaker.ai/docs#model) list the current values.
 
 ## Before you start
 

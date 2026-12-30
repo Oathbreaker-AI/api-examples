@@ -6,7 +6,7 @@ Add Oathbreaker to [Crush](https://github.com/charmbracelet/crush) as an OpenAI-
 |---|---|
 | [`crush.json`](crush.json) | Copy into your project folder as `crush.json`, or into `~/.config/crush/crush.json` for every project |
 
-The file lists all eight Oathbreaker models with their context windows, output budgets, effort levels and list prices, so Crush can show what a session costs. It sets Kimi K3.1 Pro as the large model and GLM-5.3 Flash as the small one, and reads your key from `OATHBREAKER_API_KEY`.
+The file lists all nine Oathbreaker models with their context windows, output budgets, effort levels and list prices, so Crush can show what a session costs. It sets Kimi K3.1 Pro as the large model and GLM-5.3 Flash as the small one, and reads your key from `OATHBREAKER_API_KEY`.
 
 ## Before you start
 
@@ -44,5 +44,5 @@ Expected reply: `OK`. Your console's **Usage** tab then shows the request. `unau
 
 - Crush runs its tools, such as file edits and shell commands, on your computer as usual.
 - Every model except `oathbreaker-glm-5.3` reads images, and the file switches image input on for them. `oathbreaker-glm-5.3` reads text only and rejects an image with HTTP 400.
-- Context windows are the `context_length` values at `GET https://oathbreaker.ai/v1/models`: 1,048,576 tokens for the GLM and DeepSeek models, 524,288 for Kimi K3.1 Pro and Qwen4-35B-A3B, and 356,882 for Hy4.1 Flash. Crush summarizes the conversation as it nears the window.
+- Context windows are the `context_length` values at `GET https://oathbreaker.ai/v1/models`: 1,048,576 tokens for the GLM and DeepSeek models, 524,288 for Kimi K3.1 Pro and Qwen4-35B-A3B, 356,882 for Hy4.1 Flash, and 131,072 for Muse Glimmer 1.5. Crush summarizes the conversation as it nears the window.
 - Prices in the file are list prices per million tokens; the [pricing page](https://oathbreaker.ai/pricing) is current, and members pay less than list.

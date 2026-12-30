@@ -141,6 +141,23 @@
             "context": 356882,
             "output": 32768
           }
+        },
+        "oathbreaker-muse-glimmer-1.5": {
+          "name": "oathbreaker-muse-glimmer-1.5",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 131072,
+            "output": 20480
+          }
         }
       }
     }

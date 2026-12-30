@@ -4,9 +4,10 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 const root = new URL('../configs/', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf8');
-const MODELS = ['oathbreaker-glm-5.4', 'oathbreaker-glm-5.3', 'oathbreaker-glm-5.3-flash', 'oathbreaker-deepseek-v4.1-flash-1214', 'oathbreaker-deepseek-v4.1-flash-fast', 'oathbreaker-kimi-k3.1-pro', 'oathbreaker-qwen4-35b-a3b', 'oathbreaker-hy4.1-flash'];
+const MODELS = ['oathbreaker-glm-5.4', 'oathbreaker-glm-5.3', 'oathbreaker-glm-5.3-flash', 'oathbreaker-deepseek-v4.1-flash-1214', 'oathbreaker-deepseek-v4.1-flash-fast', 'oathbreaker-kimi-k3.1-pro', 'oathbreaker-qwen4-35b-a3b', 'oathbreaker-hy4.1-flash', 'oathbreaker-muse-glimmer-1.5'];
 const readsImages = id => id !== 'oathbreaker-glm-5.3' && id !== 'oathbreaker-hy4.1-flash';
-const contextFor = id => id.includes('glm') || id.includes('deepseek') ? 1048576 : id.includes('hy4.1') ? 356882 : 524288;
+const contextFor = id => id.includes('glm') || id.includes('deepseek') ? 1048576 : id.includes('hy4.1') ? 356882 : id.includes('glimmer') ? 131072 : 524288;
+const outputFor = id => id.includes('glimmer') ? 20480 : id.includes('qwen4') || id.includes('kimi') ? 24576 : 32768;
 
 test('OpenCode configs list every model with the setup guide limits and read the key from the environment', () => {
   for (const [file, providersKey, optionsKey] of [['opencode/opencode.json', 'provider', 'options'], ['opencode/2.x/opencode.json', 'providers', 'settings']]) {
@@ -16,7 +17,7 @@ test('OpenCode configs list every model with the setup guide limits and read the
     assert.deepEqual(Object.keys(provider.models), MODELS, file);
     for (const [id, model] of Object.entries(provider.models)) {
       const context = contextFor(id);
-      assert.deepEqual(model.limit, { context, output: id.includes('qwen4') || id.includes('kimi') ? 24576 : 32768 }, `${file} ${id}`);
+      assert.deepEqual(model.limit, { context, output: outputFor(id) }, `${file} ${id}`);
       const input = model.modalities?.input ?? model.capabilities?.input ?? ['text'];
       assert.deepEqual(input, readsImages(id) ? ['text', 'image'] : ['text'], `${file} ${id}`);
       if (file === 'opencode/opencode.json') assert.equal(model.attachment ?? false, readsImages(id), `${file} ${id}`);
@@ -41,7 +42,7 @@ test('Codex model file lists every model with its real window and compacts where
     const id = model.slug;
     assert.equal(model.context_window, contextFor(id), id);
     assert.equal(model.max_context_window, contextFor(id), id);
-    assert.equal(model.auto_compact_token_limit, 244800, id);
+    assert.equal(model.auto_compact_token_limit, Math.min(244800, Math.floor(contextFor(id) * 0.7)), id);
     assert.deepEqual(model.input_modalities, readsImages(id) ? ['text', 'image'] : ['text'], id);
     assert.deepEqual(model.supported_reasoning_levels.map(level => level.effort), ['low', 'high', 'max'], id);
     // Codex refuses a catalog entry without instructions, and offers no update_plan tool by default.
@@ -71,7 +72,7 @@ test('Crush config lists every model with the setup guide limits and reads the k
   assert.deepEqual(provider.models.map(model => model.id), MODELS);
   for (const model of provider.models) {
     assert.equal(model.context_window, contextFor(model.id), model.id);
-    assert.equal(model.default_max_tokens, model.id.includes('qwen4') || model.id.includes('kimi') ? 24576 : 32768, model.id);
+    assert.equal(model.default_max_tokens, outputFor(model.id), model.id);
     assert.deepEqual(model.capabilities, { vision: readsImages(model.id), audio: false }, model.id);
     assert.deepEqual(model.reasoning.effort_levels.map(level => level.value), ['low', 'high', 'max'], model.id);
     assert.ok(model.pricing.input > 0 && model.pricing.output > 0, model.id);
