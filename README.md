@@ -99,7 +99,7 @@ Ready-made configs are in [configs/](configs/). Each folder has the file to copy
 
 | Agent | Config | Endpoint | Setup guide |
 |---|---|---|---|
-| Claude Code | [configs/claude-code/](configs/claude-code/) | `/v1/messages` | [oathbreaker.ai/agents/claude-code](https://oathbreaker.ai/agents/claude-code) |
+| Claude Code | [configs/claude-code/](configs/claude-code/) | `/v1/messages` | [oathbreaker.ai/agents/claude-code](https://oathbreaker.ai/agents/claude-code) · [uncensored-claude-code](https://github.com/Oathbreaker-AI/uncensored-claude-code) |
 | Codex | [configs/codex/](configs/codex/) | `/v1/responses` | [oathbreaker.ai/agents/codex](https://oathbreaker.ai/agents/codex) |
 | OpenCode | [configs/opencode/](configs/opencode/) | `/v1/chat/completions` | [oathbreaker.ai/agents/opencode](https://oathbreaker.ai/agents/opencode) |
 | Hermes | [configs/hermes/](configs/hermes/) | `/v1/chat/completions` | [oathbreaker.ai/agents](https://oathbreaker.ai/agents#hermes) |
