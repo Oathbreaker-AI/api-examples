@@ -2,6 +2,8 @@
 
 Small examples for [Oathbreaker AI](https://oathbreaker.ai), a prepaid model API operated by **Formacha LLC** that uses the OpenAI Chat Completions format. The examples use `oathbreaker-glm-5.3`, the hosted GLM-5.3 Abliterated model; every model in [the table below](#models) works with the same account and key. Oathbreaker operates the API gateway and billing, not the underlying model development.
 
+Moving an app you already have? The [uncensored LLM API](https://oathbreaker.ai/uncensored-llm-api) page shows the three lines that change and what whole jobs cost.
+
 | | |
 |---|---|
 | API format | OpenAI Chat Completions: `POST https://oathbreaker.ai/v1/chat/completions` |
